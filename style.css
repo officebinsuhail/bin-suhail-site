@@ -874,3 +874,6 @@ body::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, var(--
   .trust__stamp { width: 190px; opacity: .1; }
 }
 @media (max-width: 460px) { .trust__stats { grid-template-columns: 1fr; } }
+/* trust band actions */
+.trust__links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.35rem !important; }
+.trust__links .btn { min-height: 40px; }
