@@ -92,7 +92,3 @@
 /* industries layer */
 a.ind{color:inherit;text-decoration:none}
 a.ind:focus-visible{outline:2px solid var(--maroon,#7b1e2b);outline-offset:4px}
-@media (min-width:961px) and (max-width:1320px){
-  .hdr .nav ul{gap:.85rem}
-  .hdr .nav ul a{font-size:.8rem;letter-spacing:.01em;white-space:nowrap}
-}
