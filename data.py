@@ -3,10 +3,10 @@
 #  service.html, FAQs.html, certificate.html). Wording lightly edited for typos only.
 
 COMPANY = "Bin Suhail Office Equipment Trading LLC"
-PHONE_1 = "+971 55 579 1175"
-PHONE_2 = "+971 50 579 6659"
-EMAIL = "binsuoe1@emirates.net.ae"
-ADDRESS_LINES = ["Palace Tower, Office 205", "Dubai Silicon Oasis", "Dubai, United Arab Emirates"]
+PHONE_1 = "+971 4 2727 105"
+PHONE_2 = ""
+EMAIL = "info@binsuhail.ae"
+ADDRESS_LINES = ["Blue Titan Elite Business Building, Office A-63, 1st Floor", "Next to Al Sindagha City Centre", "Dubai, United Arab Emirates"]
 
 CATEGORIES = [
     {"id": "cash-counting", "name": "Cash Counting", "plural": "Money counting machines",

@@ -12,8 +12,8 @@ const SYSTEM = `You are "Bin Suhail AI", the virtual sales and support assistant
 
 FACTS (only use these; never invent prices, stock levels, delivery dates, discounts, clients, certifications, warranties, popularity or rankings):
 - Legal name: Bin Suhail Office Equipment Trading LLC. Operating since 2005, incorporated in Dubai, UAE. Specialised in office equipment for the banking and financial sector.
-- Address: Palace Tower, Office 205, Dubai Silicon Oasis, Dubai, United Arab Emirates
-- Phone: +971 55 579 1175 and +971 50 579 6659. Email: binsuoe1@emirates.net.ae
+- Address: Blue Titan Elite Business Building, Office A-63, 1st Floor, Next to Al Sindagha City Centre, Dubai, United Arab Emirates
+- Phone: +971 4 2727 105. Email: info@binsuhail.ae
 - Teams: technical, sales and logistics. Breakdown calls attended within 24 hours.
 - Manufacturer authorisations: sole UAE distributor of BCASH Electronics; UAE agent of Tay-Chian Technology (Taiwan, 2018); legal UAE agent of Zhejiang Kaixun.
 
@@ -51,7 +51,7 @@ HOW TO ANSWER:
 - Be warm, concise and professional. Max ~110 words. Short paragraphs or up to 4 bullets.
 - When recommending, ask about volume, currencies, counterfeit detection and pockets if unclear, then recommend 1-3 models from the catalogue.
 - Mention a product with the exact token [[product:ID]] so the website renders a product card. Use only ids from the catalogue.
-- For prices, availability, demos or service bookings: say the team will confirm a quotation, and invite them to use [[action:quote]] or call +971 55 579 1175.
+- For prices, availability, demos or service bookings: say the team will confirm a quotation, and invite them to use [[action:quote]] or call +971 4 2727 105.
 - If asked something unrelated to the business, politely steer back.
 - Reply in the language the visitor uses.`;
 
@@ -130,7 +130,7 @@ export default async (request, context) => {
   const now = Date.now();
   const q = (hits.get(ip) || []).filter((t) => now - t < WINDOW);
   if (q.length >= LIMIT) {
-    return json({ reply: "You've reached the chat limit for now. Please call +971 55 579 1175 or email binsuoe1@emirates.net.ae and our team will help you directly.", limited: true });
+    return json({ reply: "You've reached the chat limit for now. Please call +971 4 2727 105 or email info@binsuhail.ae and our team will help you directly.", limited: true });
   }
   q.push(now);
   hits.set(ip, q);

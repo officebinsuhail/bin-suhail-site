@@ -3,7 +3,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var EMAIL = 'binsuoe1@emirates.net.ae', WA = '971555791175';
+  var EMAIL = 'info@binsuhail.ae', WA = '971555791175';
   var CATALOG = window.BS_CATALOG || [];
   var BYID = {}; CATALOG.forEach(function (p) { BYID[p.id] = p; });
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
