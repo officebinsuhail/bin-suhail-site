@@ -1,19 +1,16 @@
 #!/usr/bin/env python3
 """AI assistant backend for Bin Suhail Office Equipment Trading LLC (port 8000)."""
-import os, sys, time, re
+import os, sys, time, re, json, asyncio, urllib.request
 from collections import defaultdict, deque
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
-from anthropic import AsyncAnthropic
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import (COMPANY, PHONE_1, PHONE_2, EMAIL, ADDRESS_LINES, CATEGORIES, PRODUCTS,
                   ALSO_SUPPLIED, SERVICES, FAQS, AUTHORISATIONS)
 
-MODEL = "claude_haiku_4_5"
-client = AsyncAnthropic()
 app = FastAPI()
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
@@ -55,6 +52,80 @@ HOW TO ANSWER:
 - If asked something unrelated to the business, politely steer back.
 - Reply in the same language the visitor uses (English or Arabic, etc.)."""
 
+# ---------------------------------------------------------------------------
+# Free-first LLM providers. Set ONE key and the assistant works; no paid
+# provider is required. Providers are tried in the order below.
+#   GEMINI_API_KEY     https://aistudio.google.com      free tier (recommended)
+#   GROQ_API_KEY       https://console.groq.com         free tier
+#   OPENROUTER_API_KEY https://openrouter.ai            use a ":free" model
+# Optional: GEMINI_MODEL, GROQ_MODEL, OPENROUTER_MODEL, AI_TIMEOUT
+# ---------------------------------------------------------------------------
+TIMEOUT = float(os.environ.get("AI_TIMEOUT", "25"))
+
+
+def _post(url, payload, headers=None):
+    data = json.dumps(payload).encode()
+    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", **(headers or {})})
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        return json.loads(r.read().decode())
+
+
+def _openai_msgs(msgs):
+    return [{"role": "system", "content": SYSTEM}] + [{"role": m["role"], "content": m["content"]} for m in msgs]
+
+
+def _gemini(msgs):
+    key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY", "")
+    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    body = {
+        "system_instruction": {"parts": [{"text": SYSTEM}]},
+        "contents": [{"role": "model" if m["role"] == "assistant" else "user", "parts": [{"text": m["content"]}]}
+                     for m in msgs],
+        "generationConfig": {"maxOutputTokens": 400, "temperature": 0.4},
+    }
+    j = _post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}", body)
+    return "".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"]).strip()
+
+
+def _groq(msgs):
+    j = _post("https://api.groq.com/openai/v1/chat/completions",
+              {"model": os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile"),
+               "messages": _openai_msgs(msgs), "max_tokens": 400, "temperature": 0.4},
+              {"Authorization": "Bearer " + os.environ["GROQ_API_KEY"]})
+    return j["choices"][0]["message"]["content"].strip()
+
+
+def _openrouter(msgs):
+    j = _post("https://openrouter.ai/api/v1/chat/completions",
+              {"model": os.environ.get("OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free"),
+               "messages": _openai_msgs(msgs), "max_tokens": 400, "temperature": 0.4},
+              {"Authorization": "Bearer " + os.environ["OPENROUTER_API_KEY"],
+               "HTTP-Referer": "https://uaeofficeequipment.com", "X-Title": "Bin Suhail AI"})
+    return j["choices"][0]["message"]["content"].strip()
+
+
+PROVIDERS = [p for p in (
+    ("gemini", _gemini, bool(os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"))),
+    ("groq", _groq, bool(os.environ.get("GROQ_API_KEY"))),
+    ("openrouter", _openrouter, bool(os.environ.get("OPENROUTER_API_KEY"))),
+) if p[2]]
+
+
+async def complete(msgs):
+    if not PROVIDERS:
+        raise RuntimeError("no AI provider configured (set GEMINI_API_KEY, GROQ_API_KEY or OPENROUTER_API_KEY)")
+    last = None
+    for name, fn, _ in PROVIDERS:
+        try:
+            out = await asyncio.to_thread(fn, msgs)
+            if out:
+                return out
+        except Exception as e:
+            last = e
+            print(f"provider {name} failed: {e!r}", flush=True)
+    raise RuntimeError(f"all providers failed: {last!r}")
+
+
 hits = defaultdict(deque)
 LIMIT, WINDOW = 25, 3600
 
@@ -67,7 +138,7 @@ class ChatIn(BaseModel):
 
 @app.get("/api/health")
 def health():
-    return {"ok": True}
+    return {"ok": True, "provider": PROVIDERS[0][0] if PROVIDERS else None}
 
 @app.post("/api/chat")
 async def chat(body: ChatIn, request: Request):
@@ -83,8 +154,7 @@ async def chat(body: ChatIn, request: Request):
     if not msgs:
         return {"reply": "How can I help you today?"}
     try:
-        r = await client.messages.create(model=MODEL, max_tokens=400, system=SYSTEM, messages=msgs)
-        text = "".join(b.text for b in r.content if getattr(b, "type", "") == "text").strip()
+        text = await complete(msgs)
         valid = {p["id"] for p in PRODUCTS}
         text = re.sub(r"\[\[product:([a-z0-9\-]+)\]\]", lambda m: m.group(0) if m.group(1) in valid else "", text)
         return {"reply": text}

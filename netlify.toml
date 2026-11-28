@@ -1,0 +1,18 @@
+# Netlify configuration for the Bin Suhail site.
+# The site itself is static (publish = "."), plus one function for the AI chat.
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# The function declares `export const config = { path: "/api/chat" }`, so the
+# widget's same-origin POST /api/chat reaches it directly. Keep this redirect as
+# a safety net for older Netlify accounts that ignore custom function paths.
+[[redirects]]
+  from = "/api/chat"
+  to = "/.netlify/functions/chat"
+  status = 200
+  force = false

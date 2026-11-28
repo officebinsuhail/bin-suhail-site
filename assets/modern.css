@@ -42,7 +42,7 @@
 @container (max-width: 300px) {
   .port__card { padding: 1.4rem 1.15rem; }
   .port__card h3 { font-size: 1.2rem; }
-  .port__lsit, .port__list li { font-size: .82rem; }
+  .port__list, .port__list li { font-size: .82rem; }
 }
 
 /* ---- :has() — the whole card reacts to a focused control ---- */

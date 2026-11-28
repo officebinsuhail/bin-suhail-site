@@ -1,7 +1,17 @@
 /* Bin Suhail AI — chat widget. Live answers from the AI backend, with a local catalogue fallback. */
 (function () {
   'use strict';
-  var API = 'port/8000'.startsWith('__') ? 'http://localhost:8000' : 'port/8000';
+  /* Backend location. Same-origin by default so the widget works wherever the
+     site is served: /api/chat is proxied by Netlify to the chat function in
+     production and by the Python server in local development. Override only
+     when the backend lives elsewhere (?api=https://host or BS_CHAT_API). */
+  var API = (function () {
+    try {
+      var q = new URLSearchParams(window.location.search).get('api');
+      if (q) return q.replace(/\/$/, '');
+    } catch (e) {}
+    return (window.BS_CHAT_API || '').replace(/\/$/, '');
+  })();
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var CATALOG = window.BS_CATALOG || [], BYID = {};
