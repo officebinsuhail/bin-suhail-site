@@ -1,0 +1,90 @@
+/* ============================================================
+   modern.css — progressive-enhancement layer
+   Everything here is additive and feature-detected: browsers that
+   support these features get them, everything else is untouched.
+   ============================================================ */
+
+/* ---- cross-document view transitions (Chrome/Edge 126+) ---- */
+@supports (view-transition-name: none) {
+  @view-transition { navigation: auto; }
+
+  ::view-transition-old(root) {
+    animation: vtOut .30s cubic-bezier(.2, .8, .2, 1) both;
+  }
+  ::view-transition-new(root) {
+    animation: vtIn .42s cubic-bezier(.16, 1, .3, 1) both;
+  }
+  @keyframes vtOut { to { opacity: 0; transform: translateY(-10px) scale(.996); } }
+  @keyframes vtIn { from { opacity: 0; transform: translateY(14px) scale(.996); } }
+
+  /* keep the header pinned during the transition */
+  .hdr { view-transition-name: site-header; }
+  ::view-transition-old(site-header),
+  ::view-transition-new(site-header) { animation: none; }
+}
+
+/* ---- scroll-driven hero parallax (scroll timelines) ---- */
+@supports (animation-timeline: scroll()) {
+  .hero__stone,
+  .hero__grid-lines {
+    animation: heroDrift linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 70vh;
+    will-change: transform;
+  }
+  @keyframes heroDrift {
+    to { transform: translate3d(0, 7%, 0) scale(1.05); }
+  }
+}
+
+/* ---- container queries: portfolio cards adapt to their track ---- */
+.port__card { container-type: inline-size; }
+@container (max-width: 300px) {
+  .port__card { padding: 1.4rem 1.15rem; }
+  .port__card h3 { font-size: 1.2rem; }
+  .port__lsit, .port__list li { font-size: .82rem; }
+}
+
+/* ---- :has() — the whole card reacts to a focused control ---- */
+.port__card:has(.link:focus-visible),
+.auth:has(button:focus-visible),
+.svc:has(a:focus-visible) {
+  border-color: rgba(255, 125, 155, .55);
+  box-shadow: 0 24px 60px -30px rgba(210, 65, 106, .55);
+}
+.bento:has(.bento__go:focus-visible) { outline: 2px solid var(--rose-2); outline-offset: -4px; }
+
+/* ---- perceptual colour accents (oklch / color-mix) ---- */
+@supports (color: color-mix(in oklch, red, blue)) {
+  :root {
+    --accent-mix: color-mix(in oklch, #d2416a 68%, #9fb8ff);
+    --plate-ring: color-mix(in oklch, #0b1a3a 18%, transparent);
+  }
+  .port__n { color: var(--accent-mix); }
+  .trust__stats li:hover { border-color: color-mix(in oklch, var(--rose) 55%, transparent); }
+  .brand:hover .brand__plate { box-shadow: 0 14px 34px -14px color-mix(in oklch, var(--rose) 70%, transparent), inset 0 0 0 1px var(--plate-ring); }
+  .pill { background: color-mix(in oklch, var(--s2) 70%, transparent); }
+}
+
+/* ---- focus & selection refinement ---- */
+:focus-visible { outline-offset: 4px; }
+::selection { background: color-mix(in srgb, #d2416a 55%, transparent); }
+
+/* ---- motion & contrast preferences ---- */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .hero__stone, .hero__grid-lines, .grad { animation: none !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+}
+@media (prefers-contrast: more) {
+  :root { --tx-2: #dbe3f4; --tx-3: #b9c3d9; --line: rgba(180, 200, 245, .3); }
+}
+
+/* ---- print ---- */
+@media print {
+  .hdr, .grain, .cursor-glow, .progress, .hero__shader, .ftr__shader,
+  .stage, .brands, .aipromo, .chat, [data-chat-open] { display: none !important; }
+  body { background: #fff !important; color: #111 !important; }
+  .sec, .trust { break-inside: avoid; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; color: #555; }
+}
