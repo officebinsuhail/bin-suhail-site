@@ -23,6 +23,7 @@
 <script src="./chat.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Bin Suhail Office Equipment Trading LLC", "foundingDate": "2005", "telephone": ["+971 55 579 1175", "+971 50 579 6659"], "email": "binsuoe1@emirates.net.ae", "url": "https://uaeofficeequipment.com", "address": {"@type": "PostalAddress", "streetAddress": "Palace Tower, Office 205, Dubai Silicon Oasis", "addressLocality": "Dubai", "addressCountry": "AE"}}</script>
 <script src="./assets/modern.js" defer></script>
+<script type="module" src="./viewer3d.js"></script>
 </head>
 <body data-page="index">
 <a class="skip" href="#main">Skip to content</a>
@@ -316,6 +317,47 @@
     <div><p class="eyebrow">Questions</p><h2 class="sec__title" data-split>Frequently asked.</h2>
       <p class="sec__lede">Can't find your answer? Call <a class="link" href="tel:+971555791175">+971 55 579 1175</a> or <button class="link" type="button" data-chat-open>ask our AI assistant</button>.</p></div>
     <div class="faqs" data-reveal><details class="faq"><summary>How often should a money counting machine be serviced?<span class="faq__plus" aria-hidden="true"></span></summary><p>Typically every 3 to 6 months. Regular maintenance includes cleaning to prevent dust and debris build-up, checking for worn parts and calibrating the sensors. Heavily used machines may need more frequent servicing — always follow the manufacturer&#x27;s guidelines.</p></details><details class="faq"><summary>What types of banking equipment do you supply?<span class="faq__plus" aria-hidden="true"></span></summary><p>Banking equipment for financial institutions, including currency counters, coin counters and sorters, cheque scanners and security equipment — designed to improve efficiency and security in banking environments.</p></details><details class="faq"><summary>What types of office equipment do you supply?<span class="faq__plus" aria-hidden="true"></span></summary><p>A wide range including printers, photocopiers, multifunction devices, scanners, shredders, laminators and binding machines.</p></details><details class="faq"><summary>What support do you offer for maintenance and repairs?<span class="faq__plus" aria-hidden="true"></span></summary><p>Scheduled maintenance, troubleshooting, replacement of consumables such as toner, and prompt resolution of technical issues to minimise downtime.</p></details></div>
+  </div>
+</section>
+<section class="sec sec--panel v3d" id="configure" aria-labelledby="v3d-title" data-v3d>
+  <div class="wrap">
+    <div class="sec__head">
+      <div><p class="eyebrow">Inspect &amp; configure</p><h2 class="sec__title" id="v3d-title" data-split>Inspect the hardware. Build your quote.</h2></div>
+      <p class="sec__lede" data-reveal>Rotate an interactive 3D model, check the pocket layout and control panel, then send a ready-made configuration to our sales team.</p>
+    </div>
+    <div class="v3d__grid">
+      <div class="v3d__stage glass" data-v3d-stage>
+        <canvas tabindex="0" aria-label="Interactive 3D model of the selected machine. Drag to rotate."></canvas>
+        <div class="v3d__labels" data-v3d-labels aria-hidden="true"></div>
+        <div class="v3d__poster" data-v3d-poster>
+          <img src="./assets/cut/bps-c2-3.webp" alt="G+D BPS C2 three-pocket banknote sorter" width="800" height="800" loading="lazy" decoding="async">
+          <button class="btn btn--glass" type="button" data-v3d-load><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Load 3D viewer</button>
+        </div>
+        <div class="v3d__bar">
+          <p class="v3d__status" data-v3d-status aria-live="polite">3D viewer loads as you scroll here.</p>
+          <div class="v3d__views" role="group" aria-label="Camera views">
+            <button type="button" data-v3d-view="front">Front</button><button type="button" data-v3d-view="side">Side</button>
+            <button type="button" data-v3d-view="top">Top</button><button type="button" data-v3d-view="spin">Spin</button>
+            <button type="button" aria-pressed="true" data-v3d-labels-toggle>Labels</button>
+          </div>
+        </div>
+        <p class="v3d__note">Illustrative model for layout reference — see the product films for the exact machine.</p>
+      </div>
+      <form class="cfg glass" data-cfg onsubmit="return false">
+        <label class="cfg__f">Machine<select name="machine"><option value="bps-c2-3">G+D BPS C2 (3-pocket)</option><option value="bps-c2-2">G+D BPS C2 (2-pocket)</option><option value="xpecto">Cassida Xpecto</option><option value="ih-110">Hitachi iH-110</option></select></label>
+        <p class="cfg__blurb" data-cfg-blurb></p>
+        <div class="cfg__row">
+          <label class="cfg__f">Units<input name="qty" type="number" min="1" max="500" value="1" inputmode="numeric"></label>
+          <label class="cfg__f">Daily volume<select name="volume"><option>Up to 5,000 notes</option><option selected>5,000 – 20,000 notes</option><option>20,000 – 100,000 notes</option><option>100,000+ notes (cash centre)</option></select></label>
+        </div>
+        <fieldset class="cfg__f"><legend>Currencies</legend><div class="togs"><label class="tog"><input type="checkbox" name="currency" value="AED" checked><span>AED</span></label><label class="tog"><input type="checkbox" name="currency" value="USD" checked><span>USD</span></label><label class="tog"><input type="checkbox" name="currency" value="EUR"><span>EUR</span></label><label class="tog"><input type="checkbox" name="currency" value="SAR"><span>SAR</span></label><label class="tog"><input type="checkbox" name="currency" value="GBP"><span>GBP</span></label><label class="tog"><input type="checkbox" name="currency" value="INR"><span>INR</span></label><label class="tog"><input type="checkbox" name="currency" value="Other"><span>Other</span></label></div></fieldset>
+        <fieldset class="cfg__f"><legend>Delivery &amp; installation</legend><div class="togs"><label class="tog"><input type="checkbox" name="emirate" value="Dubai" checked><span>Dubai</span></label><label class="tog"><input type="checkbox" name="emirate" value="Abu Dhabi"><span>Abu Dhabi</span></label><label class="tog"><input type="checkbox" name="emirate" value="Sharjah"><span>Sharjah</span></label><label class="tog"><input type="checkbox" name="emirate" value="Ajman"><span>Ajman</span></label><label class="tog"><input type="checkbox" name="emirate" value="RAK"><span>RAK</span></label><label class="tog"><input type="checkbox" name="emirate" value="Fujairah"><span>Fujairah</span></label><label class="tog"><input type="checkbox" name="emirate" value="UAQ"><span>UAQ</span></label></div></fieldset>
+        <label class="cfg__f">After-sales plan<select name="plan"><option>Preventive maintenance contract</option><option>Monthly service visits</option><option>Breakdown support only</option><option>Not sure — advise me</option></select></label>
+        <div class="cfg__sum"><p class="eyebrow">Your configuration</p><dl data-cfg-summary></dl></div>
+        <div class="row-btns"><a class='btn btn--maroon btn--lg' data-cfg-cta data-magnetic href="./contact.html?type=quote">Request a quote <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--glass btn--lg" href="https://wa.me/971555791175" target="_blank" rel="noopener" data-cfg-wa><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a></div>
+      </form>
+    </div>
   </div>
 </section>
 </main>

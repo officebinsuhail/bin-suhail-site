@@ -270,10 +270,19 @@
       if (params.get('product')) form.product.value = params.get('product');
       var tp = params.get('type'); if (tp && form.querySelector('[name=type][value="' + tp + '"]')) form.querySelector('[name=type][value="' + tp + '"]').checked = true;
       if (tp === 'service') form.category.value = 'Service or maintenance';
+      var cfgText = params.get('config') || '';
+      if (!cfgText && params.get('product')) { try { cfgText = sessionStorage.getItem('bs-config') || ''; if (cfgText.indexOf(params.get('product')) < 0) cfgText = ''; } catch (e) {} }
+      if (cfgText) {
+        form.configuration.value = cfgText;
+        var cbox = $('[data-form-cfg]'); $('pre', cbox).textContent = cfgText; cbox.hidden = false;
+        var want = /sorter|sorting/i.test(cfgText) ? /cash sorting/i : /money counting/i;
+        var oc = Array.prototype.filter.call(form.category.options, function (o) { return want.test(o.value); })[0]; if (oc) form.category.value = oc.value;
+      }
+      if (params.get('sent') === '1') { $('[data-form-done]').hidden = false; }
       var label = function () { var v = (form.querySelector('[name=type]:checked') || {}).value; return v === 'demo' ? 'Product demo request' : v === 'service' ? 'Service visit request' : 'Quotation request'; };
       var lines = function () {
         return [label(), '', 'Name: ' + form.name.value.trim(), 'Company: ' + form.company.value.trim(), 'Email: ' + form.email.value.trim(), 'Phone: ' + form.phone.value.trim(),
-          'Category: ' + (form.category.value || '-'), 'Product: ' + (form.product.value.trim() || '-'), '', form.message.value.trim()].join('\n');
+          'Category: ' + (form.category.value || '-'), 'Product: ' + (form.product.value.trim() || '-'), '', form.message.value.trim()].concat(form.configuration.value ? ['', '— Configuration —', form.configuration.value] : []).join('\n');
       };
       var wa = $('[data-wa-form]');
       var syncWa = function () { wa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hello Bin Suhail,\n' + lines()); };
@@ -291,8 +300,18 @@
         if (!ok) { var first = $('[aria-invalid="true"]', form) || cb; first.focus(); return; }
         var subj = label() + (form.product.value.trim() ? ' — ' + form.product.value.trim() : '') + ' — ' + (form.company.value.trim() || form.name.value.trim());
         var href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(lines());
-        $('[data-mailto]').href = href; $('[data-form-done]').hidden = false;
-        location.href = href;
+        $('[data-mailto]').href = href;
+        var btn = $('button[type=submit]', form); btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+        var done = function (sent) {
+          btn.disabled = false; btn.removeAttribute('aria-busy');
+          $('[data-form-done]').hidden = false;
+          $('[data-form-done-title]').textContent = sent ? 'Thank you — your request has been received.' : 'Almost there.';
+          $('[data-form-done-text]').hidden = !sent; $('[data-form-fallback]').hidden = sent;
+          if (sent) { form.reset(); try { sessionStorage.removeItem('bs-config'); } catch (e) {} }
+          $('[data-form-done]').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+        fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
+          .then(function (r) { done(r.ok); }).catch(function () { done(false); });
       });
     }
   });
