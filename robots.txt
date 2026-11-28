@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://uaeofficeequipment.com/sitemap.xml
