@@ -310,7 +310,10 @@
           if (sent) { form.reset(); try { sessionStorage.removeItem('bs-config'); } catch (e) {} }
           $('[data-form-done]').scrollIntoView({ behavior: 'smooth', block: 'center' });
         };
-        fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
+        // Post to the form's own action so it works under any base path —
+        // 'fetch("/")' resolves to the domain root and misses Netlify Forms
+        // entirely when the site is served from a subdirectory.
+        fetch(form.action || location.pathname, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
           .then(function (r) { done(r.ok); }).catch(function () { done(false); });
       });
     }
