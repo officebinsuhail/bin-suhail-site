@@ -100,7 +100,7 @@ def _openrouter(msgs):
               {"model": os.environ.get("OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free"),
                "messages": _openai_msgs(msgs), "max_tokens": 400, "temperature": 0.4},
               {"Authorization": "Bearer " + os.environ["OPENROUTER_API_KEY"],
-               "HTTP-Referer": "https://uaeofficeequipment.com", "X-Title": "Bin Suhail AI"})
+               "HTTP-Referer": "https://officebinsuhail.github.io/bin-suhail-site", "X-Title": "Bin Suhail AI"})
     return j["choices"][0]["message"]["content"].strip()
 
 

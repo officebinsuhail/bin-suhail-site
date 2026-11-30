@@ -8,7 +8,7 @@ E = html.escape
 CAT = {c["id"]: c for c in CATEGORIES}
 PBY = {p["id"]: p for p in PRODUCTS}
 VIDEO_PRODUCTS = [p for p in PRODUCTS if p["video"]]
-SITE = "https://uaeofficeequipment.com"
+SITE = "https://officebinsuhail.github.io/bin-suhail-site"
 
 LOGO = """<svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
   <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7d9b"/><stop offset="1" stop-color="#9e1f40"/></linearGradient></defs>

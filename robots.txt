@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://uaeofficeequipment.com/sitemap.xml
+Sitemap: https://officebinsuhail.github.io/bin-suhail-site/sitemap.xml
