@@ -57,9 +57,43 @@ constant is what the generators use for anything they write next.
 Current origin: `https://officebinsuhail.github.io/bin-suhail-site` (the custom
 domain still serves the old template site).
 
-## Checking the result
+## Checks
 
-There is no test suite. After a run, `git diff` should contain only the
-intended changes, and each generated page should still carry its JSON-LD
-blocks, canonical URL and approved contact details. Paste a live URL into
-Google's Rich Results Test to confirm the structured data validates.
+Three static checks read the files in the working tree and need no network.
+Run them after any regeneration, in this order:
+
+```
+node tools/origincheck.mjs
+node tools/faqcheck.mjs
+node tools/crumbcheck.mjs
+```
+
+Or all three at once, which stops only after the last one has run:
+
+```
+for f in tools/origincheck.mjs tools/faqcheck.mjs tools/crumbcheck.mjs; do node "$f" || exit 1; done
+```
+
+| Script | Asserts |
+|---|---|
+| `origincheck.mjs` | Every page's canonical and `og:url` equal its own URL on the origin in `tools/site.mjs`, `og:image` is on that origin, every JSON-LD block parses, no stale origin survives, and `sitemap.xml` / `robots.txt` list only that origin. Redirect stubs are expected to carry a relative canonical instead. |
+| `faqcheck.mjs` | Each of the nine sector pages carries exactly one `FAQPage` whose question count equals the visible FAQ entries, the hub carries none, and the Industries nav item still has `aria-current=page`. |
+| `crumbcheck.mjs` | Every page with a visible breadcrumb has exactly one `BreadcrumbList` in `<head>`, sequential positions, absolute item URLs, names matching the visible trail, and a last item equal to the page's canonical. |
+
+Each prints one line per page and exits non-zero if anything fails, so a
+mis-merged header or a dropped schema block shows up immediately.
+
+After pushing, one more check runs against the deployed site rather than the
+files on disk:
+
+```
+node tools/crumblive.mjs
+```
+
+It waits up to four minutes for the GitHub Pages build to serve the current
+markup, then fetches five pages and validates the breadcrumb trail over HTTP.
+Needs network access; run it only after the push has had time to deploy.
+
+These cover structure, not appearance, and they do not replace Google's own
+verdict: paste a live URL into the Rich Results Test to confirm the structured
+data qualifies.
