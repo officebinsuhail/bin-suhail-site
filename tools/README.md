@@ -8,6 +8,7 @@ Requires Node 18+ (or Bun). No dependencies, no install step:
 
 ```
 node tools/industries.mjs
+node tools/products.mjs
 node tools/crumbs.mjs
 ```
 
@@ -41,11 +42,37 @@ Idempotent: an existing BreadcrumbList block is replaced rather than duplicated,
 so it is safe to re-run. Run it after `industries.mjs` — it skips the ten
 generated pages, since those get their breadcrumb from the generator.
 
+## `products.mjs` — the five flagship product pages
+
+Writes one page per flagship model: `ih-110.html`, `xpecto.html`,
+`bps-c2-3.html`, `c300.html`, `bcash-nw102.html`. It also refreshes their five
+entries in `sitemap.xml` (idempotent — an existing entry is replaced, never
+duplicated).
+
+The catalogue data comes from the `window.BS_CATALOG` JSON that `products.html`
+already carries, so brand, model, category, description and the three
+highlights cannot drift between the collection page and a product page. The
+headline, "who it suits" and "before you buy" copy is authored in the `pages`
+array in this file — edit it there, not in the generated HTML.
+
+Each page gets `Product` and `BreadcrumbList` JSON-LD, a 3-item visible
+breadcrumb (Home / Products / model) and a film button where the catalogue has
+a video. Cards on `products.html` link to these pages from the model name.
+
+`Product` here carries no `offers`: there are no published prices, and
+inventing one to satisfy a rich result would be a false claim. The markup is
+valid and describes the machine; Google's product rich result additionally
+wants price or review data, so expect the entity signals rather than a price
+snippet.
+
+Adding a sixth page means adding an entry to `pages` with an `id` that exists
+in the catalogue; the script fails loudly on an unknown id.
+
 ## `reorigin.mjs` — changing the site's absolute origin
 
 Rewrites every absolute self-URL (canonical, `og:url`, `og:image`, hreflang
 alternates, JSON-LD `url` fields, `sitemap.xml`, `robots.txt`, plus the `SITE`
-constant in `build.py`) from one origin to another:
+constant in `tools/legacy/build.py`) from one origin to another:
 
 ```
 node tools/reorigin.mjs https://officebinsuhail.github.io/bin-suhail-site https://uaeofficeequipment.com
@@ -56,6 +83,13 @@ constant is what the generators use for anything they write next.
 
 Current origin: `https://officebinsuhail.github.io/bin-suhail-site` (the custom
 domain still serves the old template site).
+
+## Retired: `legacy/build.py`
+
+The original generator lives in `tools/legacy/` and must not be run — every page
+it writes has been hand-edited since, so running it deletes the current nav,
+schema, form markup and redirect handling. See `tools/legacy/README.md`. Only
+`reorigin.mjs` touches it, to keep its `SITE` constant in step.
 
 ## Checks
 

@@ -73,9 +73,31 @@
     var hist = []; try { hist = JSON.parse(store.get('bs_chat') || '[]'); } catch (e) {}
     var busy = false;
 
+    /* ---- handoff: carry the conversation to a human channel ---- */
+    var WA = '971555791175';
+    function plain(s) {
+      return String(s)
+        .replace(/\[\[product:([a-z0-9\-]+)\]\]/g, function (m, id) { var p = BYID[id]; return p ? p.brand + ' ' + p.model : ''; })
+        .replace(/\[\[action:quote\]\]/g, 'request a quote')
+        .replace(/\*\*/g, '').replace(/\u0001/g, '');
+    }
+    function transcript() {
+      var msgs = hist.slice(-6).filter(function (m) { return m && m.content; });
+      var t = msgs.map(function (m) { return (m.role === 'user' ? 'Me' : 'Assistant') + ': ' + plain(m.content); }).join('\n\n');
+      return t.length > 1200 ? t.slice(0, 1197) + '…' : t;
+    }
+    function handoff() {
+      var body = 'Hello Bin Suhail,\n\nI was using the assistant on your website.\n\n' + transcript() + '\n\n— sent from the website chat';
+      var wa = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(body);
+      var mail = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Website chat enquiry') + '&body=' + encodeURIComponent(body);
+      return '<div class="chat__handoff"><span>Continue with our team</span>' +
+        '<a class="btn btn--maroon btn--sm" href="' + wa + '" target="_blank" rel="noopener">WhatsApp</a>' +
+        '<a class="btn btn--glass btn--sm" href="' + mail + '">Email this chat</a></div>';
+    }
+
     function bubble(role, text, live) {
       var d = document.createElement('div'); d.className = 'msg msg--' + (role === 'user' ? 'me' : 'ai');
-      d.innerHTML = role === 'user' ? '<p>' + esc(text) + '</p>' : md(text);
+      d.innerHTML = role === 'user' ? '<p>' + esc(text) + '</p>' : md(text) + (live ? handoff() : '');
       log.appendChild(d); if (live && role !== 'user') d.classList.add('is-new');
       log.scrollTop = (live && role !== 'user') ? Math.max(0, d.offsetTop - 12) : log.scrollHeight; return d;
     }

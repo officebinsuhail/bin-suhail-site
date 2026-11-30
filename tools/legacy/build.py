@@ -1,5 +1,19 @@
 #!/usr/bin/env python3
-"""Builds the static site from data.py.  Run: python3 build.py"""
+"""RETIRED — DO NOT RUN.
+
+This built the original site from data.py in one pass. The pages it wrote
+(index, products, videos, services, about, contact, privacy, terms) have been
+hand-edited many times since: the 7-item nav, the industry links, the
+LocalBusiness/BreadcrumbList blocks, the Netlify form markup and the
+Contact.html fallback in 404.html all live only in the HTML.
+
+Running this would silently revert all of it. It is kept for reference and for
+`tools/reorigin.mjs`, which still rewrites the SITE constant below when the
+site's origin changes. The catalogue data lives in ../data.py; the pages are
+the source of truth.
+
+    python3 tools/legacy/build.py   # DON'T
+"""
 import html, json, os
 from data import *
 

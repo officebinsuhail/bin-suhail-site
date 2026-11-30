@@ -17,7 +17,7 @@ const targets = [
   ...readdirSync(ROOT).filter((f) => f.endsWith('.html')),
   'sitemap.xml',
   'robots.txt',
-  'build.py',
+  'tools/legacy/build.py',
   'api_server.py',
 ];
 
