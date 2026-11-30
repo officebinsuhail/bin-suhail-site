@@ -152,5 +152,10 @@
     <div class="modal__body" data-modal-body></div>
   </div>
 </div>
+<script>
+/* A file named Contact.html cannot coexist with contact.html on a
+   case-insensitive checkout, so this one legacy URL is handled here. */
+if (/\/Contact\.html$/.test(location.pathname)) location.replace('./contact.html');
+</script>
 </body>
 </html>
