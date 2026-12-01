@@ -62,7 +62,53 @@
   </div>
 </section>
 
-<section class="sec"><div class="wrap"><div class="svcs svcs--3"><article class="svc spotlight" data-reveal data-delay="0"><span class="svc__n">01</span><span class="svc__ic"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><h3>Monthly service</h3><p>Comprehensive maintenance and support so your operations run smoothly — regular system checks, software updates and performance optimisation, with proactive monitoring to catch issues before they escalate.</p></article><article class="svc spotlight" data-reveal data-delay="70"><span class="svc__n">02</span><span class="svc__ic"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 1-2-2z"/></svg></span><h3>Breakdown &amp; complaint calls</h3><p>Swift troubleshooting and repair of critical equipment, addressing hardware or software failures. Breakdown calls are attended within 24 hours.</p></article><article class="svc spotlight" data-reveal data-delay="140"><span class="svc__n">03</span><span class="svc__ic"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Preventive maintenance</h3><p>Regular inspections, system updates, hardware checks and performance assessments that prevent problems before they occur.</p></article><article class="svc spotlight" data-reveal data-delay="0"><span class="svc__n">04</span><span class="svc__ic"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><h3>Detailed reporting</h3><p>Clear insight into your machines&#x27; performance and maintenance history, so you can plan proactively and decide with confidence.</p></article><article class="svc spotlight" data-reveal data-delay="70"><span class="svc__n">05</span><span class="svc__ic"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg></span><h3>IT expert services</h3><p>A one-stop solution for your organisation&#x27;s IT needs — access to skilled resources, services and technology.</p></article><article class="svc spotlight" data-reveal data-delay="140"><span class="svc__n">06</span><span class="svc__ic"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="4"/><path d="M12 8v1M12 15v1M8 12h1M15 12h1"/></svg></span><h3>Corporate solutions</h3><p>Create a secure environment, streamline processes and build efficiency across your organisation.</p></article><article class="svc spotlight" data-reveal data-delay="0"><span class="svc__n">07</span><span class="svc__ic"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><h3>Live support</h3><p>Real-time assistance for technical issues, keeping disruption to a minimum and productivity high.</p></article></div></div></section>
+<section class="sec sec--tight" id="service-router">
+  <div class="wrap">
+    <div class="finder glass" data-srouter>
+      <div class="finder__head">
+        <p class="eyebrow">Service router</p>
+        <h2 class="sec__title">Tell us what is happening. We will point you to the right service.</h2>
+        <p class="sec__lede">Two questions. We highlight the services below that fit, and carry your answer into the service request.</p>
+      </div>
+      <div class="finder__steps" data-srouter-steps>
+        <div class="finder__step" data-step="0">
+          <p class="finder__q">1. What do you need?</p>
+          <div class="finder__opts">
+            <button type="button" data-srouter-opt="need" data-val="down">A machine has stopped working</button>
+            <button type="button" data-srouter-opt="need" data-val="prevent">Keep machines in good condition</button>
+            <button type="button" data-srouter-opt="need" data-val="report">Reporting and maintenance history</button>
+            <button type="button" data-srouter-opt="need" data-val="it">IT support for the office</button>
+            <button type="button" data-srouter-opt="need" data-val="corporate">Company-wide systems</button>
+            <button type="button" data-srouter-opt="need" data-val="unsure">Not sure yet</button>
+          </div>
+        </div>
+        <div class="finder__step" data-step="1" hidden>
+          <p class="finder__q">2. How soon do you need us?</p>
+          <div class="finder__opts">
+            <button type="button" data-srouter-opt="when" data-val="now">Today — the machine is down</button>
+            <button type="button" data-srouter-opt="when" data-val="week">This week</button>
+            <button type="button" data-srouter-opt="when" data-val="plan">Planning ahead</button>
+          </div>
+        </div>
+        <div class="finder__results" data-srouter-results hidden>
+          <h3 class="finder__results-title">Recommended for you</h3>
+          <div class="finder__list" data-srouter-list></div>
+          <div class="finder__actions">
+            <button type="button" class="btn btn--glass btn--sm" data-srouter-reset>Start over</button>
+            <a class="btn btn--maroon btn--sm" href="./contact.html?type=service" data-srouter-go>Book a service visit</a>
+          </div>
+        </div>
+      </div>
+      <div class="finder__progress" data-srouter-progress>
+        <span class="finder__dot is-on"></span>
+        <span class="finder__dot"></span>
+        <button type="button" class="finder__back" data-srouter-back hidden>Back</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec"><div class="wrap"><div class="svcs svcs--3"><article class="svc spotlight" data-svc="monthly" data-reveal data-delay="0"><span class="svc__n">01</span><span class="svc__ic"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><h3>Monthly service</h3><p>Comprehensive maintenance and support so your operations run smoothly — regular system checks, software updates and performance optimisation, with proactive monitoring to catch issues before they escalate.</p></article><article class="svc spotlight" data-svc="breakdown" data-reveal data-delay="70"><span class="svc__n">02</span><span class="svc__ic"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 1-2-2z"/></svg></span><h3>Breakdown &amp; complaint calls</h3><p>Swift troubleshooting and repair of critical equipment, addressing hardware or software failures. Breakdown calls are attended within 24 hours.</p></article><article class="svc spotlight" data-svc="preventive" data-reveal data-delay="140"><span class="svc__n">03</span><span class="svc__ic"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Preventive maintenance</h3><p>Regular inspections, system updates, hardware checks and performance assessments that prevent problems before they occur.</p></article><article class="svc spotlight" data-svc="reporting" data-reveal data-delay="0"><span class="svc__n">04</span><span class="svc__ic"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><h3>Detailed reporting</h3><p>Clear insight into your machines&#x27; performance and maintenance history, so you can plan proactively and decide with confidence.</p></article><article class="svc spotlight" data-svc="it" data-reveal data-delay="70"><span class="svc__n">05</span><span class="svc__ic"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg></span><h3>IT expert services</h3><p>A one-stop solution for your organisation&#x27;s IT needs — access to skilled resources, services and technology.</p></article><article class="svc spotlight" data-svc="corporate" data-reveal data-delay="140"><span class="svc__n">06</span><span class="svc__ic"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="4"/><path d="M12 8v1M12 15v1M8 12h1M15 12h1"/></svg></span><h3>Corporate solutions</h3><p>Create a secure environment, streamline processes and build efficiency across your organisation.</p></article><article class="svc spotlight" data-svc="live" data-reveal data-delay="0"><span class="svc__n">07</span><span class="svc__ic"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><h3>Live support</h3><p>Real-time assistance for technical issues, keeping disruption to a minimum and productivity high.</p></article></div></div></section>
 <section class="sec sec--panel"><div class="wrap">
   <div class="sec__head"><div><p class="eyebrow">How we work</p><h2 class="sec__title" data-split>From first call to long-term care.</h2></div></div>
   <ol class="steps"><li data-reveal data-delay="0"><span class="steps__n">01</span><h3>Consult</h3><p>Tell us your volumes, currencies and workflow.</p></li><li data-reveal data-delay="80"><span class="steps__n">02</span><h3>Specify</h3><p>We recommend the right machine and configuration.</p></li><li data-reveal data-delay="160"><span class="steps__n">03</span><h3>Deliver & install</h3><p>Our logistics and technical teams handle delivery and setup.</p></li><li data-reveal data-delay="240"><span class="steps__n">04</span><h3>Maintain</h3><p>Monthly, preventive and breakdown service with detailed reporting.</p></li></ol></div></section>

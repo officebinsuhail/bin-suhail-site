@@ -13,7 +13,7 @@
 // "who it suits" and "what we confirm" copy, and the sector links. Nothing
 // here invents a specification, price, stock level or delivery time.
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { SITE } from './site.mjs';
@@ -155,6 +155,108 @@ const pages = [
       ['Retail & supermarkets', './retail.html'],
     ],
   },
+  {
+    id: 'bps-c1',
+    headline: 'Banknote processing for branches that <span class="grad">cannot afford a second pass.</span>',
+    lede:
+      'Flexible, powerful and robust banknote processing system for bank branches and cash centres. Supplied, installed and serviced by our own team in Dubai.',
+    suits: [
+      'Bank branches running high-value single-currency counts where a miscount costs more than the machine.',
+      'Cash centres processing sealed deposits and needing authentication, sorting and reporting in one unit.',
+      'Operations that want one platform to cover several currencies rather than a counter per currency.',
+    ],
+    checks: [
+      'Your currencies and series, confirmed model by model before quoting.',
+      'Peak-hour volume rather than average daily volume.',
+      'Whether counts, reports and images need to be exported for end-of-day reconciliation.',
+    ],
+    industries: [
+      ['Banks & financial institutions', './banks.html'],
+      ['Cash centres & cash-in-transit', './cash-centres.html'],
+    ],
+  },
+  {
+    id: '9900r',
+    headline: 'High-speed counting for <span class="grad">counters that never slow down.</span>',
+    lede:
+      'A Cassida high-speed banknote counter for cash offices and back rooms where the stack never waits. Supplied, installed and serviced by our own team in Dubai.',
+    suits: [
+      'Retail cash offices turning over large volumes of single-currency notes.',
+      'Exchange houses and remittance counters with steady daily throughput.',
+      'Bank back offices that need a dependable counter behind the teller line.',
+    ],
+    checks: [
+      'Your currency and series, so counterfeit detection is configured for what you actually handle.',
+      'Batch sizes and how many notes arrive per shift.',
+      'Whether you need value counting, piece counting or both.',
+    ],
+    industries: [
+      ['Retail & supermarkets', './retail.html'],
+      ['Exchange houses', './exchange-houses.html'],
+      ['Banks & financial institutions', './banks.html'],
+    ],
+  },
+  {
+    id: 'st-350',
+    headline: 'Sorting that separates <span class="grad">fit from unfit before notes leave.</span>',
+    lede:
+      'Hitachi iSorter ST-350 for operations that need notes sorted and graded before they return to circulation. Supplied, installed and serviced by our own team in Dubai.',
+    suits: [
+      'Cash centres separating fit from unfit notes before notes leave the building.',
+      'Bank back offices that grade notes for ATM replenishment.',
+      'Any operation where note condition affects whether it goes back into circulation.',
+    ],
+    checks: [
+      'Your routing rules — which notes go where, and why.',
+      'Shift volumes and currency mix, so the machine is sized with headroom.',
+      'What your team has to see at the end of a shift, and whether the model exports it.',
+    ],
+    industries: [
+      ['Cash centres & cash-in-transit', './cash-centres.html'],
+      ['Banks & financial institutions', './banks.html'],
+    ],
+  },
+  {
+    id: 'coinmax',
+    headline: 'Coin handling built for <span class="grad">counters that still bank coin.</span>',
+    lede:
+      'Cassida Coinmax coin counter, sorter and roller for retail, hospitality and transport counters where change arrives in bags. Supplied, installed and serviced by our own team in Dubai.',
+    suits: [
+      'Supermarkets and retail cash offices turning till bags into a bankable total.',
+      'Hotels, bars and outlets where coin builds up across shifts.',
+      'Any counter that still hands rolled coin to the bank or back out as float.',
+    ],
+    checks: [
+      'Your coin mix and diameters, including any currency outside the UAE dirham.',
+      'Whether you need rolling, bagging or both — the workflow decides the model.',
+      'Whether counts and batch reports need to be printed or exported.',
+    ],
+    industries: [
+      ['Retail & supermarkets', './retail.html'],
+      ['Hotels, resorts & casinos', './hotels.html'],
+    ],
+  },
+  {
+    id: 'ch-765',
+    headline: 'Binding that turns counted stacks <span class="grad">into audit-ready bundles.</span>',
+    lede:
+      'Chihua CH-765 note binding machine for cash offices and branches that need counted notes finished as uniform bundles. Supplied, installed and serviced by our own team in Dubai.',
+    suits: [
+      'Bank branches and cash centres preparing bundles for the vault or for transit.',
+      'Retail groups that bank in standard bundles across many stores.',
+      'Any cash office where the bundle and the count sheet have to agree at audit.',
+    ],
+    checks: [
+      'Your bundle size and strap specification, so straps and machines match.',
+      'Where binding sits in your line — after counting, after sorting, or both.',
+      'Consumable supply: straps are the item that stops a binding line, and we hold them locally.',
+    ],
+    industries: [
+      ['Banks & financial institutions', './banks.html'],
+      ['Cash centres & cash-in-transit', './cash-centres.html'],
+      ['Retail & supermarkets', './retail.html'],
+    ],
+  },
 ];
 
 /* ---------- page rendering ---------- */
@@ -231,8 +333,13 @@ function page(p, spec) {
   const suits = spec.suits.map((s, n) => `      <div class="mv spotlight" data-reveal data-delay="${n * 80}"><p class="eyebrow">0${n + 1}</p><p>${esc(s)}</p></div>`).join('\n');
   const checks = spec.checks.map((s, n) => `      <div class="mv spotlight" data-reveal data-delay="${n * 80}"><p class="eyebrow">0${n + 1}</p><p>${esc(s)}</p></div>`).join('\n');
   const inds = spec.industries.map(([t, href]) => `<li><a class="link" href="${href}">${esc(t)}</a></li>`).join('');
+  const pageIds = new Set(pages.map((q) => q.id));
   const siblings = catalog.filter((x) => x.cat === p.cat && x.id !== p.id).slice(0, 5)
-    .map((x) => `<li><a class="link" href="./products.html#${p.cat}">${esc(x.brand + ' ' + x.model)}</a></li>`).join('');
+    .map((x) => {
+      const hasPage = pageIds.has(x.id) || existsSync(path.join(ROOT, `${x.id}.html`));
+      const href = hasPage ? `./${x.id}.html` : `./products.html#${x.cat}`;
+      return `<li><a class="link" href="${href}">${esc(x.brand + ' ' + x.model)}</a></li>`;
+    }).join('');
 
   const film = p.video
     ? `<button class="btn btn--glass btn--lg" type="button" data-video="${p.video}" data-title="${esc(name)}">${PLAY}Watch the film</button>`

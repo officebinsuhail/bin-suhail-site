@@ -62,6 +62,72 @@
   </div>
 </section>
 
+<section class="sec sec--tight" id="finder">
+  <div class="wrap">
+    <div class="finder glass" data-finder>
+      <div class="finder__head">
+        <p class="eyebrow">Product finder</p>
+        <h2 class="sec__title">Not sure which machine? Let us narrow it down.</h2>
+        <p class="sec__lede">Answer four quick questions and we'll show a shortlist from our verified catalogue. Your answers carry into the quote request.</p>
+      </div>
+      <div class="finder__steps" data-finder-steps>
+        <div class="finder__step" data-step="0">
+          <p class="finder__q">1. What type of equipment do you need?</p>
+          <div class="finder__opts">
+            <button type="button" data-finder-opt="cat" data-val="cash-counting">Money counting machines</button>
+            <button type="button" data-finder-opt="cat" data-val="cash-sorting">Cash sorting machines</button>
+            <button type="button" data-finder-opt="cat" data-val="coin-counting">Coin counting &amp; sorting</button>
+            <button type="button" data-finder-opt="cat" data-val="note-binding">Note binding &amp; bundling</button>
+            <button type="button" data-finder-opt="cat" data-val="printers">Printers &amp; MICR printing</button>
+            <button type="button" data-finder-opt="cat" data-val="all">Not sure — show everything</button>
+          </div>
+        </div>
+        <div class="finder__step" data-step="1" hidden>
+          <p class="finder__q">2. What's your daily cash volume?</p>
+          <div class="finder__opts">
+            <button type="button" data-finder-opt="volume" data-val="low">Under 5,000 notes</button>
+            <button type="button" data-finder-opt="volume" data-val="mid">5,000 – 20,000 notes</button>
+            <button type="button" data-finder-opt="volume" data-val="high">20,000 – 100,000 notes</button>
+            <button type="button" data-finder-opt="volume" data-val="vhigh">100,000+ notes (cash centre)</button>
+            <button type="button" data-finder-opt="volume" data-val="na">Not applicable</button>
+          </div>
+        </div>
+        <div class="finder__step" data-step="2" hidden>
+          <p class="finder__q">3. How many currencies do you handle?</p>
+          <div class="finder__opts">
+            <button type="button" data-finder-opt="currency" data-val="single">Single currency</button>
+            <button type="button" data-finder-opt="currency" data-val="mixed">Multiple / mixed currencies</button>
+            <button type="button" data-finder-opt="currency" data-val="na">Not applicable</button>
+          </div>
+        </div>
+        <div class="finder__step" data-step="3" hidden>
+          <p class="finder__q">4. Do you need counterfeit detection?</p>
+          <div class="finder__opts">
+            <button type="button" data-finder-opt="detect" data-val="yes">Yes — UV, MG, IR or CIS</button>
+            <button type="button" data-finder-opt="detect" data-val="no">No — counting only</button>
+            <button type="button" data-finder-opt="detect" data-val="unsure">Not sure — advise me</button>
+          </div>
+        </div>
+        <div class="finder__results" data-finder-results hidden>
+          <h3 class="finder__results-title">Your shortlist</h3>
+          <div class="finder__list" data-finder-list></div>
+          <div class="finder__actions">
+            <button type="button" class="btn btn--glass btn--sm" data-finder-reset>Start over</button>
+            <a class="btn btn--maroon btn--sm" href="./contact.html?type=quote" data-finder-quote>Request a quote for these</a>
+          </div>
+        </div>
+      </div>
+      <div class="finder__progress" data-finder-progress>
+        <span class="finder__dot is-on"></span>
+        <span class="finder__dot"></span>
+        <span class="finder__dot"></span>
+        <span class="finder__dot"></span>
+        <button type="button" class="finder__back" data-finder-back hidden>Back</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec sec--tight">
   <div class="wrap">
     <div class="toolbar glass" data-filterbar>
@@ -79,7 +145,7 @@
   </button>
   <div class="pcard__body">
     <p class="pcard__meta"><span>G+D</span><span>Cash Counting</span></p>
-    <h3 class="pcard__title">BPS C1</h3>
+    <h3 class="pcard__title"><a href="./bps-c1.html">BPS C1</a></h3>
     <p class="pcard__desc">Flexible, powerful and robust banknote processing system for bank branches and cash centres.</p>
     <ul class="ticks"><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>High-grade authentication and denomination verification</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Rapid sorting by denomination, series and orientation</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Multi-currency processing for up to ten currencies</span></li></ul>
     <div class="pcard__actions">
@@ -169,7 +235,7 @@
   </button>
   <div class="pcard__body">
     <p class="pcard__meta"><span>Cassida</span><span>Cash Counting</span></p>
-    <h3 class="pcard__title">9900R</h3>
+    <h3 class="pcard__title"><a href="./9900r.html">9900R</a></h3>
     <p class="pcard__desc">Premium bank-grade money counter for value and piece counting.</p>
     <ul class="ticks"><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Sorts by denomination, face and orientation</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Multi-sensor UV, MG, IR and dual CIS detection</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Records the serial number of each bill</span></li></ul>
     <div class="pcard__actions">
@@ -279,7 +345,7 @@
   </button>
   <div class="pcard__body">
     <p class="pcard__meta"><span>Hitachi</span><span>Cash Sorting</span></p>
-    <h3 class="pcard__title">ST-350 iSorter</h3>
+    <h3 class="pcard__title"><a href="./st-350.html">ST-350 iSorter</a></h3>
     <p class="pcard__desc">Smart, practical multi-currency fitness sorter and banknote counter.</p>
     <ul class="ticks"><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Multi-currency fitness sorting</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Enhanced authentication</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Optimised for high performance and easy operation</span></li></ul>
     <div class="pcard__actions">
@@ -389,7 +455,7 @@
   </button>
   <div class="pcard__body">
     <p class="pcard__meta"><span>Cassida</span><span>Coin Counting</span></p>
-    <h3 class="pcard__title">Coinmax</h3>
+    <h3 class="pcard__title"><a href="./coinmax.html">Coinmax</a></h3>
     <p class="pcard__desc">Separates and counts mixed denominations in one easy step.</p>
     <ul class="ticks"><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Three modes: sort, add and batch</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Individual batch setting per denomination</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Reports AED value per denomination and total</span></li></ul>
     <div class="pcard__actions">
@@ -481,7 +547,7 @@
   </button>
   <div class="pcard__body">
     <p class="pcard__meta"><span>Chihua</span><span>Binding &amp; Bundling</span></p>
-    <h3 class="pcard__title">CH-765</h3>
+    <h3 class="pcard__title"><a href="./ch-765.html">CH-765</a></h3>
     <p class="pcard__desc">Note binding machine for uniform strapping of counted notes.</p>
     <ul class="ticks"><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Denomination size mode and selector</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Strapping mode selector</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Status indicator</span></li></ul>
     <div class="pcard__actions">
