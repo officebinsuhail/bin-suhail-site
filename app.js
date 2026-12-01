@@ -4,6 +4,13 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var EMAIL = 'info@binsuhail.ae', WA = '971555791175';
+  /* Static hosting cannot accept a POST, so the enquiry is relayed by a form service
+     that emails it to the sales inbox. FormSubmit needs no account: the first
+     submission triggers a one-off activation email, after which every enquiry is
+     delivered. Swap the endpoint (or set window.BS_FORM_ENDPOINT) to use another
+     relay without touching the rest of the form. */
+  var FORM_EP = window.BS_FORM_ENDPOINT || 'https://formsubmit.co/ajax/' + EMAIL;
+  var CONSENT_AGE = 15552000; /* 180 days */
   var CATALOG = window.BS_CATALOG || [];
   var BYID = {}; CATALOG.forEach(function (p) { BYID[p.id] = p; });
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -11,19 +18,76 @@
   var IC_CHECK = ICON('<path d="m5 12 4.5 4.5L19 7"/>'), IC_PLAY = ICON('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/>'),
       IC_ARROW = ICON('<path d="M5 12h14M13 6l6 6-6 6"/>');
 
-  /* ---- per-visit store: kept in the tab (window.name) so choices last for this visit only ---- */
+  /* ---- store: localStorage, falling back to the tab (window.name) when storage is blocked ---- */
   var mem = {};
+  var key = function (k) { return 'bs_' + String(k).replace(/^bs_/, ''); };
   var store = {
     get: function (k) {
       if (k in mem) return mem[k];
+      try { var v = localStorage.getItem(key(k)); if (v != null) return v; } catch (e) {}
       try { var o = JSON.parse(window.name || '{}'); return o && o[k] != null ? o[k] : null; } catch (e) { return null; }
     },
     set: function (k, v) {
       mem[k] = v;
+      try { localStorage.setItem(key(k), v); return; } catch (e) {}
       try { var o = {}; try { o = JSON.parse(window.name || '{}') || {}; } catch (e) {} o[k] = v; window.name = JSON.stringify(o); } catch (e) {}
-    }
+    },
+    del: function (k) { delete mem[k]; try { localStorage.removeItem(key(k)); } catch (e) {} }
   };
   window.BS_STORE = store;
+
+  /* ---------------- funnel measurement ----------------
+     Emits to window.dataLayer, Plausible, Umami or GoatCounter when one of them is
+     on the page, and to window.BS_ANALYTICS_ENDPOINT if it is set. Nothing leaves the
+     browser unless the visitor chose "Accept all"; the last 40 events stay in
+     localStorage (bs_events) so the wiring can be inspected in devtools. */
+  var evlog = [];
+  var track = window.bsTrack = function (name, props) {
+    var d = { page: (location.pathname.split('/').pop() || 'index.html'), consent: document.documentElement.getAttribute('data-consent') || 'none' };
+    if (props) for (var k in props) if (Object.prototype.hasOwnProperty.call(props, k)) d[k] = props[k];
+    evlog.push({ name: name, props: d, at: new Date().toISOString() });
+    try { localStorage.setItem('bs_events', JSON.stringify(evlog.slice(-40))); } catch (e) {}
+    try { (window.dataLayer = window.dataLayer || []).push({ event: name, bs: d }); } catch (e) {}
+    if (d.consent !== 'all') return false;
+    try { if (window.plausible) window.plausible(name, { props: d }); } catch (e) {}
+    try { if (window.umami && window.umami.track) window.umami.track(name, d); } catch (e) {}
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, event: true }); } catch (e) {}
+    var ep = window.BS_ANALYTICS_ENDPOINT;
+    if (ep) {
+      try {
+        var body = JSON.stringify({ name: name, props: d });
+        if (navigator.sendBeacon) navigator.sendBeacon(ep, body);
+        else fetch(ep, { method: 'POST', body: body, keepalive: true });
+      } catch (e) {}
+    }
+    return true;
+  };
+
+  /* Fire once, when a results panel is actually shown. */
+  var onReveal = function (el, fn) {
+    if (!el) return;
+    var fired = false;
+    var check = function () { if (!fired && !el.hidden && el.offsetParent !== null) { fired = true; fn(); } };
+    check();
+    try { new MutationObserver(check).observe(el, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); } catch (e) {}
+  };
+
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    if (t.closest('a[href*="wa.me"]')) track('whatsapp_click', { from: (location.pathname.split('/').pop() || 'index.html') });
+    if (t.closest('[data-tray-go]')) track('compare_open', { models: document.querySelectorAll('[data-compare]:checked').length });
+    if (t.closest('[data-cmp-wa]')) track('compare_share', { channel: 'whatsapp' });
+    if (t.closest('[data-cmp-copy]')) track('compare_share', { channel: 'copy' });
+  }, true);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    onReveal($('[data-finder-results]'), function () {
+      track('finder_complete', { models: $$('#finder .finder__list .finder__card').length });
+    });
+    onReveal($('[data-srouter-results]'), function () {
+      track('router_complete', { matched: $$('.svc.is-match').length });
+    });
+  });
 
   document.addEventListener('DOMContentLoaded', function () {
     $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
@@ -54,15 +118,24 @@
       document.documentElement.style.setProperty('--ck-dock', h + 'px');
     };
     var setCk = function (open) { ck.hidden = !open; document.body.classList.toggle('cookie-on', open); dock(); };
+    var reflect = function (v) {
+      document.documentElement.setAttribute('data-consent', v);
+      $$('[data-cookie-accept], [data-cookie-essential]', ck).forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.hasAttribute('data-cookie-accept') ? v === 'all' : v === 'essential'));
+      });
+    };
     var choose = function (v) {
       store.set('bs_consent', v);
-      try { document.cookie = 'bs_consent=' + v + '; path=/; SameSite=Lax'; } catch (e) {}
+      store.set('bs_consent_at', new Date().toISOString());
+      try { document.cookie = 'bs_consent=' + v + '; path=/; max-age=' + CONSENT_AGE + '; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); } catch (e) {}
+      reflect(v);
+      track('consent', { choice: v });
       ck.classList.add('is-out'); setTimeout(function () { setCk(false); ck.classList.remove('is-out'); }, 400);
       document.documentElement.setAttribute('data-consent', v);
     };
     if (ck) {
       var prev = store.get('bs_consent');
-      if (prev) document.documentElement.setAttribute('data-consent', prev);
+      if (prev) reflect(prev);
       else setTimeout(function () { setCk(true); $('[data-cookie-accept]', ck).focus({ preventScroll: true }); }, 900);
       $('[data-cookie-accept]', ck).addEventListener('click', function () { choose('all'); });
       $('[data-cookie-essential]', ck).addEventListener('click', function () { choose('essential'); });
@@ -469,6 +542,8 @@
         var subj = label() + (form.product.value.trim() ? ' — ' + form.product.value.trim() : '') + ' — ' + (form.company.value.trim() || form.name.value.trim());
         var href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(lines());
         $('[data-mailto]').href = href;
+        var waFail = $('[data-wa-send]');
+        if (waFail) waFail.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hello Bin Suhail,\n' + lines());
         var btn = $('button[type=submit]', form); btn.disabled = true; btn.setAttribute('aria-busy', 'true');
         var done = function (sent) {
           btn.disabled = false; btn.removeAttribute('aria-busy');
@@ -478,11 +553,23 @@
           if (sent) { form.reset(); try { sessionStorage.removeItem('bs-config'); } catch (e) {} }
           $('[data-form-done]').scrollIntoView({ behavior: 'smooth', block: 'center' });
         };
-        // Post to the form's own action so it works under any base path —
-        // 'fetch("/")' resolves to the domain root and misses Netlify Forms
-        // entirely when the site is served from a subdirectory.
-        fetch(form.action || location.pathname, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
-          .then(function (r) { done(r.ok); }).catch(function () { done(false); });
+        /* Honeypot: a bot that fills the hidden field gets a success page and no send. */
+        if (form.company_website && form.company_website.value) { done(true); return; }
+        var fd = new FormData(form);
+        fd.append('_subject', subj);
+        fd.append('_template', 'table');
+        /* So replying in the inbox answers the customer, not the company. */
+        fd.append('_replyto', form.email.value.trim());
+        fd.append('_captcha', 'false');
+        track('quote_submit', { type: (form.querySelector('[name=type]:checked') || {}).value || 'quote' });
+        fetch(FORM_EP, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+          .then(function (r) { return r.json().catch(function () { return {}; }); })
+          .then(function (j) {
+            var ok = !!(j && (j.success === 'true' || j.success === true));
+            track(ok ? 'quote_sent' : 'quote_failed');
+            done(ok);
+          })
+          .catch(function () { track('quote_failed'); done(false); });
       });
     }
   });

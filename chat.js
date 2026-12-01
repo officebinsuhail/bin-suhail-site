@@ -72,6 +72,10 @@
     var store = window.BS_STORE || { get: function () { return null; }, set: function () {} };
     var hist = []; try { hist = JSON.parse(store.get('bs_chat') || '[]'); } catch (e) {}
     var busy = false;
+    /* The static host has no /api/chat; after one 404/405 stop retrying it for the
+       rest of the session and answer straight from the catalogue index. */
+    var apiDead = false;
+    var CAT_NOTE = '\n\nFrom our catalogue — our team can confirm model specifics on WhatsApp.';
 
     /* ---- handoff: carry the conversation to a human channel ---- */
     var WA = '971555791175';
@@ -107,7 +111,7 @@
       chipsWrap.hidden = hist.length > 0;
     }
     function save() { store.set('bs_chat', JSON.stringify(hist.slice(-20))); }
-    function open() { box.hidden = false; requestAnimationFrame(function () { box.classList.add('is-open'); }); fab.setAttribute('aria-expanded', 'true'); document.body.classList.add('chat-on'); if (!log.childNodes.length) render(); setTimeout(function () { input.focus(); }, 200); }
+    function open() { if (window.bsTrack) window.bsTrack('chat_open'); box.hidden = false; requestAnimationFrame(function () { box.classList.add('is-open'); }); fab.setAttribute('aria-expanded', 'true'); document.body.classList.add('chat-on'); if (!log.childNodes.length) render(); setTimeout(function () { input.focus(); }, 200); }
     function close() { box.classList.remove('is-open'); fab.setAttribute('aria-expanded', 'false'); document.body.classList.remove('chat-on'); setTimeout(function () { box.hidden = true; }, 300); }
 
     function send(text) {
@@ -115,17 +119,23 @@
       if (box.hidden) open();
       busy = true; chipsWrap.hidden = true;
       hist.push({ role: 'user', content: text }); bubble('user', text, true); save();
+      if (window.bsTrack) window.bsTrack('chat_message', { chars: text.length });
       var t = document.createElement('div'); t.className = 'msg msg--ai msg--typing'; t.innerHTML = '<span></span><span></span><span></span>'; log.appendChild(t); log.scrollTop = log.scrollHeight;
       var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
       var to = setTimeout(function () { if (ctrl) ctrl.abort(); }, 25000);
+      var finish = function (reply) {
+        clearTimeout(to); t.remove();
+        hist.push({ role: 'assistant', content: reply }); bubble('assistant', reply, true); save(); busy = false;
+      };
+      if (apiDead) { finish(local(text) + CAT_NOTE); return; }
       fetch(API + '/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
         body: JSON.stringify({ messages: hist.slice(-10) }), signal: ctrl ? ctrl.signal : undefined })
-        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.reply) throw new Error('bad'); return j.reply; }); })
-        .catch(function () { return local(text); })
-        .then(function (reply) {
-          clearTimeout(to); t.remove();
-          hist.push({ role: 'assistant', content: reply }); bubble('assistant', reply, true); save(); busy = false;
-        });
+        .then(function (r) {
+          if (r.status === 404 || r.status === 405) apiDead = true;
+          return r.json().then(function (j) { if (!r.ok || !j.reply) throw new Error('bad'); return j.reply; });
+        })
+        .catch(function () { return local(text) + CAT_NOTE; })
+        .then(finish);
     }
 
     fab.addEventListener('click', function () { box.hidden ? open() : close(); });
