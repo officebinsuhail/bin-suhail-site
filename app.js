@@ -11,6 +11,12 @@
      relay without touching the rest of the form. */
   var FORM_EP = window.BS_FORM_ENDPOINT || 'https://formsubmit.co/ajax/' + EMAIL;
   var CONSENT_AGE = 15552000; /* 180 days */
+  var cookieGet = function (k) {
+    try {
+      var m = document.cookie.match(new RegExp('(?:^|;\\s*)' + k + '=([^;]*)'));
+      return m ? decodeURIComponent(m[1]) : null;
+    } catch (e) { return null; }
+  };
   var CATALOG = window.BS_CATALOG || [];
   var BYID = {}; CATALOG.forEach(function (p) { BYID[p.id] = p; });
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -134,8 +140,10 @@
       document.documentElement.setAttribute('data-consent', v);
     };
     if (ck) {
-      var prev = store.get('bs_consent');
-      if (prev) reflect(prev);
+      /* The cookie outlives localStorage (cleared storage, Safari's script-storage
+         limits), so it is the durable record and seeds the store when it is empty. */
+      var prev = store.get('bs_consent') || cookieGet('bs_consent');
+      if (prev) { store.set('bs_consent', prev); reflect(prev); }
       else setTimeout(function () { setCk(true); $('[data-cookie-accept]', ck).focus({ preventScroll: true }); }, 900);
       $('[data-cookie-accept]', ck).addEventListener('click', function () { choose('all'); });
       $('[data-cookie-essential]', ck).addEventListener('click', function () { choose('essential'); });
