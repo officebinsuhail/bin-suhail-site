@@ -273,7 +273,7 @@ def vcard(p, i=0):
 
 def auth_cards():
     return "".join(f"""<figure class="auth spotlight" data-reveal data-delay="{i*80}">
-      <button type="button" class="auth__doc" data-lightbox="./assets/certs/{a['file']}.jpg" data-title="{E(a['brand'])}"><img src="./assets/certs/{a['file']}.jpg" alt="Authorisation letter from {E(a['brand'])}" loading="lazy" width="600" height="840"><span class="auth__zoom">{ic('eye')}View letter</span></button>
+      <button type="button" class="auth__doc" data-lightbox="./assets/certs/{a['file']}.jpg" data-title="{E(a['brand'])}"><img src="./assets/certs/t/{a['file']}.webp" alt="Authorisation letter from {E(a['brand'])}" loading="lazy" width="600" height="840"><span class="auth__zoom">{ic('eye')}View letter</span></button>
       <figcaption><span class="auth__date">{E(a['date'])}</span><span class="auth__brand">{E(a['brand'])}</span><span class="auth__text">{E(a['text'])}</span></figcaption>
     </figure>""" for i, a in enumerate(AUTHORISATIONS))
 
@@ -541,7 +541,7 @@ def services():
 
 # ------------------------------------------------------------------ ABOUT
 def about():
-    train = "".join(f"""<button type="button" class="cert spotlight" data-reveal data-delay="{(i%4)*60}" data-lightbox="./assets/certs/{f}.jpg" data-title="{E(t)}"><img src="./assets/certs/{f}.jpg" alt="{E(t)}" loading="lazy" width="400" height="560"><span>{E(t)}</span></button>""" for i, (f, t) in enumerate(TRAINING))
+    train = "".join(f"""<button type="button" class="cert spotlight" data-reveal data-delay="{(i%4)*60}" data-lightbox="./assets/certs/{f}.jpg" data-title="{E(t)}"><img src="./assets/certs/t/{f}.webp" alt="{E(t)}" loading="lazy" width="400" height="560"><span>{E(t)}</span></button>""" for i, (f, t) in enumerate(TRAINING))
     blocks = [
         ("About us", COMPANY, "A reputable supplier known for high-quality office solutions tailored to diverse business needs — a comprehensive range of office equipment and services, including state-of-the-art printers, scanners, copiers and multifunction devices from leading brands, with efficient document-management solutions and reliable technical support."),
         ("Our mission", "Inspiring growth through partnership.", "We forge collaborative relationships that amplify our capabilities and expand our reach. By leveraging synergies with like-minded organisations, we enhance innovation, unlock new markets and deliver greater value to our stakeholders."),
