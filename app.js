@@ -42,6 +42,43 @@
   };
   window.BS_STORE = store;
 
+  /* ---------------- analytics --------------
+     The provider script is only fetched once a visitor has chosen "Accept all"
+     AND a provider is configured here (or in window.BS_ANALYTICS before this
+     script runs). Paste the identifier the provider gives you:
+       plausible   -> your domain, e.g. 'binsuhail.ae'
+       umami       -> the website id (a UUID) from Umami Cloud
+       goatcounter -> your code, e.g. 'binsuhail' (binsuhail.goatcounter.com)
+     Leave both empty and nothing is loaded: events stay in the browser. */
+  var ANALYTICS = { provider: '', id: '' };
+  var aOn = false, aLoaded = false, aQueue = [];
+  var aSend = function (name, d) {
+    try { if (window.plausible) window.plausible(name, { props: d }); } catch (e) {}
+    try { if (window.umami && window.umami.track) window.umami.track(name, d); } catch (e) {}
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, event: true }); } catch (e) {}
+  };
+  var loadAnalytics = function () {
+    var cfg = window.BS_ANALYTICS || ANALYTICS;
+    var p = String(cfg.provider || '').toLowerCase(), id = String(cfg.id || '');
+    if (!p || !id || aOn) return;
+    var src = '', attrs = {};
+    if (p === 'plausible') { src = 'https://plausible.io/js/script.js'; attrs['data-domain'] = id; }
+    else if (p === 'umami') { src = 'https://cloud.umami.is/script.js'; attrs['data-website-id'] = id; }
+    else if (p === 'goatcounter') { src = 'https://gc.zgo.at/count.js'; attrs['data-goatcounter'] = 'https://' + id + '.goatcounter.com/count'; }
+    else return;
+    var s = document.createElement('script');
+    s.src = src; s.defer = true; s.async = true;
+    for (var k in attrs) if (Object.prototype.hasOwnProperty.call(attrs, k)) s.setAttribute(k, attrs[k]);
+    /* Events raised while the script downloads are held, then replayed in order. */
+    s.onload = function () {
+      aLoaded = true;
+      var q = aQueue; aQueue = [];
+      q.forEach(function (e) { aSend(e[0], e[1]); });
+    };
+    aOn = true;
+    document.head.appendChild(s);
+  };
+
   /* ---------------- funnel measurement ----------------
      Emits to window.dataLayer, Plausible, Umami or GoatCounter when one of them is
      on the page, and to window.BS_ANALYTICS_ENDPOINT if it is set. Nothing leaves the
@@ -55,9 +92,10 @@
     try { localStorage.setItem('bs_events', JSON.stringify(evlog.slice(-40))); } catch (e) {}
     try { (window.dataLayer = window.dataLayer || []).push({ event: name, bs: d }); } catch (e) {}
     if (d.consent !== 'all') return false;
-    try { if (window.plausible) window.plausible(name, { props: d }); } catch (e) {}
-    try { if (window.umami && window.umami.track) window.umami.track(name, d); } catch (e) {}
-    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, event: true }); } catch (e) {}
+    if (aOn) {
+      if (aLoaded) aSend(name, d);
+      else if (aQueue.length < 40) aQueue.push([name, d]);
+    }
     var ep = window.BS_ANALYTICS_ENDPOINT;
     if (ep) {
       try {
@@ -126,6 +164,7 @@
     var setCk = function (open) { ck.hidden = !open; document.body.classList.toggle('cookie-on', open); dock(); };
     var reflect = function (v) {
       document.documentElement.setAttribute('data-consent', v);
+      if (v === 'all') loadAnalytics();
       $$('[data-cookie-accept], [data-cookie-essential]', ck).forEach(function (b) {
         b.setAttribute('aria-pressed', String(b.hasAttribute('data-cookie-accept') ? v === 'all' : v === 'essential'));
       });

@@ -68,6 +68,61 @@ snippet.
 Adding a sixth page means adding an entry to `pages` with an `id` that exists
 in the catalogue; the script fails loudly on an unknown id.
 
+## `domainmove.mjs` — moving to the custom domain
+
+```
+bun tools/domainmove.mjs binsuhail.ae
+```
+
+One command for the cutover: it rewrites every absolute self-URL (the same work
+as `reorigin.mjs`), points `SITE` in `tools/site.mjs` at the new origin, and
+writes the `CNAME` file GitHub Pages needs. It refuses a bare host it cannot
+parse and stops before writing `CNAME` if the rewrite fails.
+
+Before touching a file it runs a DNS preflight over DNS-over-HTTPS: the apex `A`
+records must all be the four GitHub Pages addresses and `www` must point at
+`officebinsuhail.github.io`. If they do not, it stops with nothing changed.
+`--check` runs only that preflight (exit 1 = not ready), and `--force` moves
+anyway when the resolver cannot be reached or the records are deliberately
+elsewhere.
+
+Do not commit `CNAME` until the DNS records are live — Pages starts redirecting
+the `github.io` URL to the custom domain as soon as the file is on the branch.
+
+| Record | Name | Value |
+|---|---|---|
+| `A` | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+| `CNAME` | `www` | `officebinsuhail.github.io` |
+
+Check the live picture at any time with `bun tools/domainmove.mjs
+binsuhail.ae --check`.
+
+The custom domain serves the repository at the root, so `/bin-suhail-site`
+disappears from every URL. Afterwards run the three checkers, and tick
+"Enforce HTTPS" in Settings → Pages once the certificate is issued.
+
+## Measurement
+
+The pages emit funnel events (`finder_complete`, `compare_open`, `quote_sent`,
+`chat_open`, `whatsapp_click`, …) through `window.bsTrack` in `app.js`. They
+always land in `window.dataLayer` and the last 40 stay in `localStorage.bs_events`
+for inspection; a provider only receives them after the visitor chooses
+"Accept all".
+
+To switch a provider on, fill in the `ANALYTICS` constant near the top of
+`app.js` (or set `window.BS_ANALYTICS` from an inline script before `app.js`):
+
+```js
+var ANALYTICS = { provider: 'umami', id: 'THE-WEBSITE-ID' };   // or
+var ANALYTICS = { provider: 'plausible', id: 'binsuhail.ae' }; // or
+var ANALYTICS = { provider: 'goatcounter', id: 'binsuhail' };  // code, not URL
+```
+
+The matching script is then fetched once, after consent, and events raised
+while it downloads are replayed in order. With both fields empty no third-party
+script is requested at all. A self-hosted collector can instead be set with
+`window.BS_ANALYTICS_ENDPOINT`, which receives a JSON `{name, props}` POST.
+
 ## `reorigin.mjs` — changing the site's absolute origin
 
 Rewrites every absolute self-URL (canonical, `og:url`, `og:image`, hreflang
