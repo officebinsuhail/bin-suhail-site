@@ -79,8 +79,24 @@ the class names covered by the page that links it.
 `catalog.js` carries the catalogue. `products.mjs` reads it and writes it, so
 change the catalogue on `products.html` and re-run that tool.
 
-`app.js` fetches `chat.js` when the page is idle, so the widget costs nothing on
-the first paint. The nudge still fires nine seconds after it loads.
+`app.js` is the shared core: header, nav, cookie banner, modal, palette, filters
+and the funnel tracking. The three tools that only a few pages use live in their
+own files and are linked just by those pages, after `app.js`:
+
+| File | Linked by | Contains |
+|---|---|---|
+| `finder.js` | `products.html`, `services.html` | product finder, service router |
+| `compare.js` | `products.html` | compare tray and matrix |
+| `form.js` | `contact.html` | contact/quote form and its validation |
+
+They read the shared helpers from `window.BS`, which `app.js` fills in. They wait
+for `DOMContentLoaded` (deferred scripts run at `readyState: interactive`, before
+that event), so the core has already built the modal they call.
+
+`app.js` also fetches `chat.js` when the page is idle, and the home page's
+`viewer3d.js` when the 3D section comes within 700 px of the viewport, so neither
+costs anything on the first paint. The chat nudge still fires nine seconds after
+`chat.js` loads.
 
 ## `domainmove.mjs` — moving to the custom domain
 
