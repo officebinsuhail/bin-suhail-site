@@ -620,4 +620,17 @@
       });
     }
   });
+
+  /* ---------------- chat widget ----------------
+     Its markup ships with every page, but the script is only fetched once the page
+     is idle, so it never competes with the first paint. */
+  var loadChat = function () {
+    if (document.querySelector('script[data-chat-lazy]')) return;
+    var s = document.createElement('script');
+    s.src = './chat.js'; s.defer = true; s.setAttribute('data-chat-lazy', '');
+    document.head.appendChild(s);
+  };
+  var whenIdle = window.requestIdleCallback ? function (f) { window.requestIdleCallback(f, { timeout: 2000 }); } : function (f) { setTimeout(f, 900); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { whenIdle(loadChat); });
+  else whenIdle(loadChat);
 })();

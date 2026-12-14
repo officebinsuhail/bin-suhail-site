@@ -1,0 +1,27 @@
+/* Video library: showreel band and video cards (videos.html).
+   Sliced out of style.css; loaded after it. */
+
+/* ---------------- videos ---------------- */
+.reel { position: relative; display: block; width: 100%; aspect-ratio: 21 / 9; border-radius: var(--r-xl); overflow: hidden; border: 1px solid var(--line-2); margin-bottom: 2.5rem; text-align: left; background: #000; }
+.reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-o); }
+.reel:hover video { transform: scale(1.03); }
+.reel__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5, 11, 26, .92), rgba(5, 11, 26, .25) 60%, transparent), linear-gradient(transparent 60%, rgba(140, 28, 56, .35)); }
+.reel__copy { position: absolute; z-index: 2; left: clamp(1.4rem, 4vw, 3.5rem); bottom: clamp(1.4rem, 4vw, 3.5rem); display: flex; flex-direction: column; align-items: flex-start; gap: 1.2rem; max-width: 520px; }
+.reel__title { font-family: var(--f-d); font-size: var(--t-2xl); font-weight: 600; line-height: 1.02; }
+@media (max-width: 700px) { .reel { aspect-ratio: 4 / 5; } .reel__shade { background: linear-gradient(transparent 20%, rgba(5, 11, 26, .95)); } }
+.vgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+@media (max-width: 1000px) { .vgrid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .vgrid { grid-template-columns: 1fr; } }
+.vcard { display: flex; flex-direction: column; text-align: left; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--s1); overflow: hidden; transition: transform .5s var(--ease), border-color .4s; }
+.vcard:hover { transform: translateY(-5px); border-color: rgba(255, 125, 155, .3); }
+.vcard__media { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.vcard__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-o), opacity .4s; opacity: .85; }
+.vcard:hover .vcard__media img { transform: scale(1.06); opacity: 1; }
+.vcard__play { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; display: grid; place-items: center; background: rgba(140, 28, 56, .85); backdrop-filter: blur(6px); box-shadow: 0 0 0 8px rgba(210, 65, 106, .18), var(--glow-m); transition: transform .45s var(--ease); }
+.vcard:hover .vcard__play { transform: scale(1.12); }
+.vcard__play .ic { width: 22px; height: 22px; margin-left: 3px; }
+.vcard__dur { position: absolute; right: .7rem; bottom: .7rem; padding: .2rem .5rem; border-radius: 6px; background: rgba(5, 11, 26, .8); font-size: .7rem; font-variant-numeric: tabular-nums; }
+.vcard__dur:empty { display: none; }
+.vcard__body { padding: 1.1rem 1.25rem 1.3rem; display: flex; flex-direction: column; gap: .3rem; }
+.vcard__brand { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--rose-2); font-weight: 700; }
+.vcard__title { font-family: var(--f-d); font-size: 1.12rem; font-weight: 500; line-height: 1.25; }

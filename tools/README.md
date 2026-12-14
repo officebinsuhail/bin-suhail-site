@@ -49,10 +49,10 @@ Writes one page per flagship model: `ih-110.html`, `xpecto.html`,
 entries in `sitemap.xml` (idempotent — an existing entry is replaced, never
 duplicated).
 
-The catalogue data comes from the `window.BS_CATALOG` JSON that `products.html`
-already carries, so brand, model, category, description and the three
-highlights cannot drift between the collection page and a product page. The
-headline, "who it suits" and "before you buy" copy is authored in the `pages`
+The catalogue data comes from `window.BS_CATALOG` in `catalog.js`, which every
+page loads as a shared, cacheable script. Brand, model, category, description and
+the three highlights cannot drift between the collection page and a product page.
+The headline, "who it suits" and "before you buy" copy is authored in the `pages`
 array in this file — edit it there, not in the generated HTML.
 
 Each page gets `Product` and `BreadcrumbList` JSON-LD, a 3-item visible
@@ -67,6 +67,20 @@ snippet.
 
 Adding a sixth page means adding an entry to `pages` with an `id` that exists
 in the catalogue; the script fails loudly on an unknown id.
+
+## Assets
+
+`style.css` holds the shared rules. Three page sheets sit beside it and are
+linked only by the pages that use them: `assets/css/home.css` (index.html),
+`assets/css/collection.css` (products.html, services.html) and
+`assets/css/videos.css` (videos.html). When a rule moves between the sheets, keep
+the class names covered by the page that links it.
+
+`catalog.js` carries the catalogue. `products.mjs` reads it and writes it, so
+change the catalogue on `products.html` and re-run that tool.
+
+`app.js` fetches `chat.js` when the page is idle, so the widget costs nothing on
+the first paint. The nudge still fires nine seconds after it loads.
 
 ## `domainmove.mjs` — moving to the custom domain
 

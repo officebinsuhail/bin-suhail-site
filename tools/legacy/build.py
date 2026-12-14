@@ -98,10 +98,10 @@ def head(title, desc, page, path):
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./style.css">
-<script>document.documentElement.classList.add('js');window.BS_CATALOG={CATALOG_JSON};</script>
+<script>document.documentElement.classList.add('js');</script>
+<script src="./catalog.js" defer></script>
 <script src="./effects.js" defer></script>
 <script src="./app.js" defer></script>
-<script src="./chat.js" defer></script>
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body data-page="{page}">

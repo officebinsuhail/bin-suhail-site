@@ -66,7 +66,7 @@
     return 'Here are models from our catalogue that match:\n' + scored.map(function (x) { return '- [[product:' + x.p.id + ']] — ' + x.p.desc; }).join('\n') + '\n\nFor a confirmed recommendation and price, use [[action:quote]].';
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  function boot() {
     var box = $('[data-chat]'); if (!box) return;
     var log = $('[data-chat-log]'), form = $('[data-chat-form]'), input = $('[data-chat-input]'), chipsWrap = $('[data-chat-chips]'), fab = $('[data-chat-toggle]');
     var store = window.BS_STORE || { get: function () { return null; }, set: function () {} };
@@ -151,5 +151,8 @@
     if (hist.length) render();
     // gentle nudge after a while on the page (once per visit)
     if (!store.get('bs_nudged')) setTimeout(function () { if (box.hidden) { fab.classList.add('is-nudge'); store.set('bs_nudged', '1'); setTimeout(function () { fab.classList.remove('is-nudge'); }, 6000); } }, 9000);
-  });
+  }
+  /* app.js loads this file when the page is idle, which can be after DOMContentLoaded. */
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();

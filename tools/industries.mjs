@@ -15,7 +15,8 @@ function grab(re, src = base) {
   if (!m) throw new Error('missing block: ' + re);
   return m[0];
 }
-const catalogScript = grab(/<script>document\.documentElement\.classList\.add\('js'\);window\.BS_CATALOG=[\s\S]*?<\/script>/);
+/* The catalogue is a shared, cacheable file rather than 9 KB inlined on every page. */
+const catalogScript = '<script>document.documentElement.classList.add(\'js\');</script>\n<script src="./catalog.js" defer></script>';
 
 const sectors = [
   {
@@ -385,7 +386,6 @@ function head({ title, desc, url, jsonld }) {
 ${catalogScript}
 <script src="./effects.js" defer></script>
 <script src="./app.js" defer></script>
-<script src="./chat.js" defer></script>
 ${[].concat(jsonld).map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
 <script src="./assets/modern.js" defer></script>
 </head>
