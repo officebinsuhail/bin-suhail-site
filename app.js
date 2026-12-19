@@ -10,6 +10,11 @@
      delivered. Swap the endpoint (or set window.BS_FORM_ENDPOINT) to use another
      relay without touching the rest of the form. */
   var FORM_EP = window.BS_FORM_ENDPOINT || 'https://formsubmit.co/ajax/' + EMAIL;
+  /* CRM relay: the Netlify function at /api/lead posts the enquiry into Bitrix24.
+     It is optional — on hosts without functions (GitHub Pages) the same-origin
+     call fails and the form falls back to the email relay above, so an enquiry
+     is never lost. Point it elsewhere with window.BS_LEAD_ENDPOINT. */
+  var LEAD_EP = window.BS_LEAD_ENDPOINT || (window.BS_LEAD_ENABLED === false ? '' : 'api/lead');
   var CONSENT_AGE = 15552000; /* 180 days */
   var cookieGet = function (k) {
     try {
@@ -362,7 +367,7 @@
   /* Shared handles for the page-feature scripts (finder, compare, form). */
   var BS = window.BS = window.BS || {};
   BS.$ = $; BS.$$ = $$; BS.esc = esc; BS.CATALOG = CATALOG; BS.BYID = BYID; BS.WA = WA;
-  BS.EMAIL = EMAIL; BS.FORM_EP = FORM_EP; BS.ICON = ICON; BS.IC_PLAY = IC_PLAY; BS.track = track;
+  BS.EMAIL = EMAIL; BS.FORM_EP = FORM_EP; BS.LEAD_EP = LEAD_EP; BS.ICON = ICON; BS.IC_PLAY = IC_PLAY; BS.track = track;
   BS.store = store; BS.REDUCED = REDUCED;
 
   /* ---------------- 3D viewer ----------------

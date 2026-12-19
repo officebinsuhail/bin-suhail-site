@@ -4,7 +4,7 @@
   var BS = window.BS;
   if (!BS) return;
   var $ = BS.$, $$ = BS.$$, esc = BS.esc, CATALOG = BS.CATALOG || [], BYID = BS.BYID || {};
-  var WA = BS.WA, EMAIL = BS.EMAIL, FORM_EP = BS.FORM_EP, IC_PLAY = BS.IC_PLAY, track = BS.track;
+  var WA = BS.WA, EMAIL = BS.EMAIL, FORM_EP = BS.FORM_EP, LEAD_EP = BS.LEAD_EP || '', IC_PLAY = BS.IC_PLAY, track = BS.track;
   var boot = function () {
     /* ---------------- contact form ---------------- */
     var form = $('[data-form]');
@@ -66,10 +66,48 @@
         fd.append('_replyto', form.email.value.trim());
         fd.append('_captcha', 'false');
         track('quote_submit', { type: (form.querySelector('[name=type]:checked') || {}).value || 'quote' });
-        fetch(FORM_EP, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
-          .then(function (r) { return r.json().catch(function () { return {}; }); })
-          .then(function (j) {
-            var ok = !!(j && (j.success === 'true' || j.success === true));
+        /* Prefer the CRM (Bitrix24) relay; if it is absent or fails, send the
+           same enquiry through the email relay so the lead still reaches sales. */
+        var utm = {};
+        try {
+          var qs = new URLSearchParams(location.search);
+          ['source', 'medium', 'campaign', 'content', 'term'].forEach(function (k) {
+            var v = qs.get('utm_' + k); if (v) utm[k] = v;
+          });
+        } catch (e) {}
+        var toCrm = function () {
+          if (!LEAD_EP) return Promise.resolve(false);
+          var body = JSON.stringify({
+            type: (form.querySelector('[name=type]:checked') || {}).value || 'quote',
+            label: label(),
+            name: form.name.value.trim(),
+            company: form.company.value.trim(),
+            email: form.email.value.trim(),
+            phone: form.phone.value.trim(),
+            category: form.category.value || '',
+            product: form.product.value.trim(),
+            message: form.message.value.trim(),
+            configuration: form.configuration.value || '',
+            page: location.href,
+            referrer: document.referrer || '',
+            consent: !!form.consent.checked,
+            utm: utm
+          });
+          return fetch(LEAD_EP, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: body })
+            .then(function (r) { return r.ok ? r.json().catch(function () { return {}; }) : null; })
+            .then(function (j) { return !!(j && (j.success === true || j.success === 'true')); })
+            .catch(function () { return false; });
+        };
+        var toEmail = function () {
+          return fetch(FORM_EP, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+            .then(function (r) { return r.json().catch(function () { return {}; }); })
+            .then(function (j) { return !!(j && (j.success === 'true' || j.success === true)); });
+        };
+        toCrm().then(function (sent) {
+          if (sent) { track('quote_crm'); return true; }
+          return toEmail();
+        })
+          .then(function (ok) {
             track(ok ? 'quote_sent' : 'quote_failed');
             done(ok);
           })
