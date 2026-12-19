@@ -1,5 +1,6 @@
 # Netlify configuration for the Bin Suhail site.
-# The site itself is static (publish = "."), plus one function for the AI chat.
+# The site itself is static (publish = "."), plus two functions: the AI chat and
+# the Bitrix24 lead relay.
 
 [build]
   publish = "."
@@ -8,11 +9,18 @@
 [functions]
   node_bundler = "esbuild"
 
-# The function declares `export const config = { path: "/api/chat" }`, so the
-# widget's same-origin POST /api/chat reaches it directly. Keep this redirect as
-# a safety net for older Netlify accounts that ignore custom function paths.
+# The functions declare `export const config = { path: "/api/chat" }` and
+# `{ path: "/api/lead" }`, so the widget's same-origin POSTs reach them directly.
+# Keep these redirects as a safety net for older Netlify accounts that ignore
+# custom function paths.
 [[redirects]]
   from = "/api/chat"
   to = "/.netlify/functions/chat"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/api/lead"
+  to = "/.netlify/functions/lead"
   status = 200
   force = false
