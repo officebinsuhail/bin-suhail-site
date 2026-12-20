@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8b4fe"/><stop offset=".5" stop-color="#9b51f0"/><stop offset="1" stop-color="#ff3b4e"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="#05010e"/><circle cx="24" cy="24" r="17" fill="#1b0b3c" stroke="url(#g)" stroke-width="2.6"/><path d="M24 7a17 17 0 0 1 12 29" fill="none" stroke="#ff3b4e" stroke-width="2" stroke-linecap="round" opacity=".85"/><text x="24" y="30" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="16" fill="#f2edfb">BS</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bin Suhail">
+  <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3F286C"/>
+      <stop offset="1" stop-color="#EC2329"/>
+    </linearGradient>
+    <linearGradient id="globe" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#59417D"/>
+      <stop offset="1" stop-color="#20162B"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#100B18"/>
+  <circle cx="32" cy="32" r="24" fill="url(#globe)" stroke="#3F286C" stroke-width="2.5"/>
+  <path d="M8 32h48M32 8c-8 7-12 15-12 24s4 17 12 24M32 8c8 7 12 15 12 24s-4 17-12 24" fill="none" stroke="#D8CFE3" stroke-opacity=".48" stroke-width="1.4"/>
+  <path d="M12 21c13-7 26-8 40-1" fill="none" stroke="#D8CFE3" stroke-opacity=".35" stroke-width="1.2"/>
+  <path d="M14 44c12 7 25 8 37 1" fill="none" stroke="#D8CFE3" stroke-opacity=".35" stroke-width="1.2"/>
+  <text x="32" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="800" fill="#FFFFFF">BS</text>
+  <path d="M7 43c10 10 22 12 35 8 6-2 11-6 16-11" fill="none" stroke="#EC2329" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M12 16c9-9 22-12 34-7" fill="none" stroke="#3F286C" stroke-width="3.4" stroke-linecap="round"/>
+</svg>
