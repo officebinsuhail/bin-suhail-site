@@ -13,7 +13,7 @@
       var params = new URLSearchParams(location.search);
       if (params.get('product')) field('product').value = params.get('product');
       var tp = params.get('type'); if (tp && form.querySelector('[name=type][value="' + tp + '"]')) form.querySelector('[name=type][value="' + tp + '"]').checked = true;
-      if (tp === 'service') form.category.value = 'Service or maintenance';
+      if (tp === 'service') field('category').value = 'Service or maintenance';
       var cfgText = params.get('config') || '';
       if (!cfgText && params.get('product')) { try { cfgText = sessionStorage.getItem('bs-config') || ''; if (cfgText.indexOf(params.get('product')) < 0) cfgText = ''; } catch (e) {} }
       if (cfgText) {
@@ -21,7 +21,7 @@
         var cbox = $('[data-form-cfg]'); $('pre', cbox).textContent = cfgText; cbox.hidden = false;
         if (tp !== 'service') {
           var want = /sorter|sorting/i.test(cfgText) ? /cash sorting/i : /money counting/i;
-          var oc = Array.prototype.filter.call(form.category.options, function (o) { return want.test(o.value); })[0]; if (oc) form.category.value = oc.value;
+          var oc = Array.prototype.filter.call(field('category').options, function (o) { return want.test(o.value); })[0]; if (oc) field('category').value = oc.value;
         }
       }
       if (params.get('sent') === '1') { $('[data-form-done]').hidden = false; }
@@ -44,7 +44,7 @@
         var cb = field('consent'); cb.closest('label').classList.toggle('is-bad', !cb.checked); if (!cb.checked) ok = false;
         $('[data-form-err]').hidden = ok;
         if (!ok) { var first = $('[aria-invalid="true"]', form) || cb; first.focus(); return; }
-        var subj = label() + (form.product.value.trim() ? ' — ' + form.product.value.trim() : '') + ' — ' + (field('company').value.trim() || field('name').value.trim());
+        var subj = label() + (field('product').value.trim() ? ' — ' + field('product').value.trim() : '') + ' — ' + (field('company').value.trim() || field('name').value.trim());
         var href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(lines());
         $('[data-mailto]').href = href;
         var waFail = $('[data-wa-send]');
