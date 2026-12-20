@@ -93,13 +93,13 @@
     var textNode;
     while ((textNode = walker.nextNode())) {
       if (addressPattern.test(textNode.nodeValue)) {
-        textNode.nodeValue = textNode.nodeValue.replace(addressPattern, "Al Shindagha City Centre");
+        textNode.nodeValue = textNode.nodeValue.replace(addressPattern, "Al Shindagha City Centre").replace(/AI assistant/gi, "catalogue assistant");
       }
       addressPattern.lastIndex = 0;
     }
   }
   document.querySelectorAll('script[type="application/ld+json"]').forEach(function (node) {
-    node.textContent = node.textContent.replace(/Al Sindagha City Centre/g, "Al Shindagha City Centre");
+    node.textContent = node.textContent.replace(/Al Sindagha City Centre/g, "Al Shindagha City Centre").replace(/AI assistant/gi, "catalogue assistant");
   });
 
 })();

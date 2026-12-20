@@ -2105,3 +2105,32 @@ a { color: inherit; }
     height: 100%;
   }
 }
+
+
+/* About-page operating blueprint: keep cards in the same dark frosted-glass system. */
+.ai-node {
+  color: #F7F4FA;
+  background: linear-gradient(145deg, rgba(255,255,255,.105), rgba(255,255,255,.035));
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 22px 54px -38px rgba(0,0,0,.78);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  backdrop-filter: blur(22px) saturate(155%);
+}
+.ai-node h3 { color: #FFFFFF; }
+.ai-node p { color: #D6CFDE; }
+.ai-node small {
+  color: #D8CEE3;
+  border-top-color: rgba(255,255,255,.14);
+}
+.ai-blueprint__flow {
+  color: #F7F4FA;
+  background: linear-gradient(145deg, rgba(255,255,255,.095), rgba(255,255,255,.035));
+  border-color: rgba(255,255,255,.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.11), 0 16px 42px -34px rgba(0,0,0,.7);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+}
+.ai-blueprint__flow b { color: #D8CEE3; }
+.ai-blueprint__flow span { color: #F7F4FA; }
+.ai-blueprint__note { color: #BFB2CC; }
+.tl__y { color: #D8CEE3; }
