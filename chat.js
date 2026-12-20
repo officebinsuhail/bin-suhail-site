@@ -51,7 +51,7 @@
     var s = q.toLowerCase();
     if (/\bprice|\bcost|how much|quot|discount/.test(s)) return 'Prices depend on model, configuration and quantity, so our sales team prepares a tailored quotation — usually after a short call about your volumes. Use [[action:quote]] or call **' + PHONE + '**.';
     if (/service|repair|breakdown|maint|technician|amc/.test(s)) return 'We provide monthly service, preventive maintenance, detailed reporting and live support. **Breakdown calls are attended within 24 hours.** Book a visit with [[action:quote]] or call **' + PHONE + '**.';
-    if (/where|address|location|office|visit/.test(s)) return 'We are at **Blue Titan Elite Business Building, Office A-63, 1st Floor, Next to Al Sindagha City Centre, Dubai, UAE**. Call **' + PHONE + '** or email **' + EMAIL + '** before visiting.';
+    if (/where|address|location|office|visit/.test(s)) return 'We are at **Blue Titan Elite Business Building, Office A-63, 1st Floor, Next to Al Shindagha City Centre, Dubai, UAE**. Call **' + PHONE + '** or email **' + EMAIL + '** before visiting.';
     if (/brand|represent|authori|distribut|agent/.test(s)) return 'We supply G+D, Hitachi, Cassida, Yuting, Ribao, Chihua, BCASH, Brother and HP · TROY. We hold written authorisations as **sole UAE distributor of BCASH**, **UAE agent of Tay-Chian** and **legal UAE agent of Kaixun**.';
     var cat = /coin/.test(s) ? 'coin-counting' : /sort|fitness|pocket/.test(s) ? 'cash-sorting' : /bind|bundl|strap/.test(s) ? 'note-binding' : /print|micr|cheque|check/.test(s) ? 'printers' : /count|note|cash|money|currenc|counterfeit|detect/.test(s) ? 'cash-counting' : null;
     var words = s.split(/\W+/).filter(function (w) { return w.length > 2; });
