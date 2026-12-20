@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
 /* ============================================================
    modern.css — progressive-enhancement layer
    Everything here is additive and feature-detected: browsers that
@@ -604,4 +605,230 @@ canvas[data-shader] { opacity: .16; }
 }
 @media (max-width: 520px) {
   .v3d__bar { padding-bottom: 2.4rem; }
+}
+
+
+/* ============================================================
+   PREMIUM TYPOGRAPHY + ORIGINAL WORDMARK + FAST MEDIA
+   ============================================================ */
+:root {
+  color-scheme: light;
+  --bg: #F4F1F7;
+  --bg-2: #FBFAFC;
+  --s1: #FFFFFF;
+  --s2: #F1EDF5;
+  --s3: #E5DDEC;
+  --line: rgba(63,40,108,.13);
+  --line-2: rgba(63,40,108,.24);
+  --tx: #21192B;
+  --tx-2: #51475D;
+  --tx-3: #786E83;
+  --f-d: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --f-b: "Inter", "Segoe UI", system-ui, sans-serif;
+  --t-xs: clamp(.78rem, .75rem + .08vw, .83rem);
+  --t-sm: clamp(.9rem, .86rem + .14vw, .96rem);
+  --t-base: clamp(1.015rem, .98rem + .16vw, 1.08rem);
+  --t-lg: clamp(1.18rem, 1.08rem + .38vw, 1.36rem);
+  --t-xl: clamp(1.55rem, 1.28rem + 1.05vw, 2.2rem);
+  --t-2xl: clamp(2.15rem, 1.55rem + 2.35vw, 3.65rem);
+  --t-hero: clamp(2.85rem, 1.65rem + 4.05vw, 5.25rem);
+}
+html { color-scheme: light; background: var(--bg); }
+body {
+  isolation: isolate;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 72rem 38rem at 94% 1%, rgba(63,40,108,.105), transparent 65%),
+    radial-gradient(ellipse 54rem 36rem at 0% 30%, rgba(236,35,41,.045), transparent 68%),
+    radial-gradient(ellipse 70rem 42rem at 50% 100%, rgba(63,40,108,.055), transparent 70%),
+    linear-gradient(138deg, #FBFAFC 0%, #F1EDF5 54%, #F8F6FA 100%);
+  color: var(--tx);
+  font-family: var(--f-b);
+  font-size: var(--t-base);
+  line-height: 1.68;
+  letter-spacing: -.008em;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .19;
+  background-image:
+    linear-gradient(rgba(63,40,108,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(63,40,108,.06) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.72), transparent 78%);
+}
+h1, h2, h3, h4, h5, h6,
+.hero__title, .phero__title, .sec__title, .bento__name,
+.pcard__title, .ftr__title, .port__title {
+  font-family: var(--f-d);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+h1, .hero__title, .phero__title { font-weight: 800; line-height: 1.04; }
+h2, .sec__title, .ftr__title { font-weight: 750; line-height: 1.12; }
+h3, .bento__name, .pcard__title { font-weight: 700; line-height: 1.2; }
+p, li { text-wrap: pretty; }
+button, input, select, textarea { font-family: var(--f-b); }
+.btn { font-weight: 650; letter-spacing: -.01em; }
+
+/* The header uses the extracted original BIN SUHAIL lettering, not a substitute font. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .68rem;
+  min-width: 0;
+}
+.brand__plate {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  padding: 0;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #20162B;
+  box-shadow: 0 7px 18px -13px rgba(33,25,43,.42), 0 0 0 1px rgba(63,40,108,.15);
+}
+.brand__plate img { width: 44px; height: 44px; object-fit: cover; display: block; }
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .14rem;
+  min-width: 0;
+}
+.brand__name {
+  display: block;
+  width: 184px;
+  height: 28px;
+  margin: 0;
+  overflow: hidden;
+  background-image: url("./brand/wordmark.webp");
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: contain;
+  color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  letter-spacing: 0 !important;
+  filter: none;
+}
+.brand__legal {
+  color: #665B72;
+  font-family: var(--f-b);
+  font-size: .56rem;
+  font-weight: 650;
+  letter-spacing: .075em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.brand__legal::before, .brand__legal::after { background: var(--brand-red); }
+.ftr .brand__name {
+  width: 220px;
+  height: 34px;
+  filter: brightness(0) invert(1);
+}
+.ftr .brand__legal { color: rgba(255,255,255,.80); }
+.ftr .brand__plate { background: #20162B; }
+@media (max-width: 560px) {
+  .brand { gap: .52rem; }
+  .brand__plate, .brand__plate img { width: 40px; height: 40px; }
+  .brand__plate { flex-basis: 40px; }
+  .brand__name { width: 145px; height: 23px; }
+  .brand__legal { display: none; }
+  .ftr .brand__name { width: 190px; height: 30px; }
+}
+
+/* A richer pearl backdrop: depth, soft colour fields and restrained structure. */
+.hero, .phero {
+  background:
+    radial-gradient(ellipse 36rem 32rem at 84% 46%, rgba(63,40,108,.13), transparent 70%),
+    radial-gradient(ellipse 28rem 20rem at 6% 92%, rgba(236,35,41,.055), transparent 72%),
+    linear-gradient(130deg, #FFFFFF 0%, #F5F1F8 58%, #ECE6F2 100%);
+}
+.hero__grid-lines { opacity: .22; }
+.hero__stone, .phero__stone, .sec--stone::before { opacity: .12; mix-blend-mode: multiply; }
+.hero__shader, .phero__shader, .ftr__shader { opacity: .10 !important; }
+.hero::after, .phero::after { background: linear-gradient(transparent, var(--bg)); }
+.sec--panel {
+  background:
+    radial-gradient(ellipse 58rem 22rem at 78% 50%, rgba(63,40,108,.065), transparent 72%),
+    linear-gradient(180deg, rgba(255,255,255,0), rgba(63,40,108,.045) 15%, rgba(63,40,108,.045) 85%, rgba(255,255,255,0));
+}
+.sec--stone { background: linear-gradient(120deg, rgba(255,255,255,.42), rgba(241,237,245,.72)); }
+.aipromo {
+  background:
+    radial-gradient(ellipse at 92% 0%, rgba(63,40,108,.14), transparent 44%),
+    radial-gradient(ellipse at 0% 100%, rgba(236,35,41,.045), transparent 42%),
+    linear-gradient(135deg, #FFFFFF 0%, #F0ECF5 100%);
+  border: 1px solid rgba(63,40,108,.14);
+}
+.trust { background: linear-gradient(120deg, #FFFFFF 0%, #F0ECF5 100%); }
+.pcard, .vcard, .ind, .svc, .faq, .finder__card, .bento, .auth, .port__card {
+  background-color: rgba(255,255,255,.94);
+  border-color: rgba(63,40,108,.13);
+}
+.pcard:hover, .vcard:hover, .ind:hover, .svc:hover, .port__card:hover {
+  border-color: rgba(63,40,108,.30);
+  box-shadow: 0 24px 58px -42px rgba(63,40,108,.42);
+}
+.pcard__stage, .qv__stage { background: linear-gradient(145deg, #FFFFFF 0%, #F2EEF6 100%); }
+.pcard__meta, .vcard__brand { color: var(--brand-purple); }
+.pcard__badge { background: var(--brand-purple); }
+.ind__ic, .svc__ic { color: var(--brand-purple); background: linear-gradient(145deg, rgba(63,40,108,.11), rgba(236,35,41,.04)); }
+.ticks li { color: var(--tx-2); }
+.link, .hud__link, .bento__go, .finder__why, .cmpt__more { color: var(--brand-purple); }
+.eyebrow { color: var(--brand-red); }
+.progress span { background: linear-gradient(90deg, #3F286C 0%, #79669B 62%, #EC2329 100%); }
+
+/* Bright, readable tools and product configurators. */
+.form, .ccard, .legal, .cfg { background: rgba(255,255,255,.96); color: var(--tx); border-color: var(--line); }
+.form input:not([type=radio]):not([type=checkbox]), .form select, .form textarea,
+.cfg select, .cfg input[type="number"] { color: var(--tx); background: #FFFFFF; border-color: rgba(63,40,108,.23); }
+.form label:not(.consent):not(.seg label), .cfg__f { color: var(--tx-2); }
+.form input::placeholder, .form textarea::placeholder { color: #92899B; }
+.v3d__stage {
+  background:
+    radial-gradient(ellipse at 50% 30%, #FFFFFF 0%, #F0ECF5 58%, #E5DDEC 100%);
+  border: 1px solid rgba(63,40,108,.16);
+}
+.v3d__lbl, .v3d__views button {
+  color: var(--brand-purple);
+  background: rgba(255,255,255,.96);
+  border-color: rgba(63,40,108,.18);
+}
+.v3d__bar { background: linear-gradient(0deg, rgba(255,255,255,.96), rgba(255,255,255,.72) 66%, transparent); }
+.v3d__status, .v3d__note { color: var(--tx-2); }
+.cfg__sum { background: #F5F1F8; border-color: var(--line); }
+.cfg__sum dd { color: var(--brand-purple); }
+
+/* Assistant and dialogs remain crisp instead of mixing dark leftovers with white pages. */
+.cookie, .palette__box, .modal__dialog, .chat {
+  background: #FFFFFF;
+  color: var(--tx);
+  border-color: rgba(63,40,108,.18);
+  box-shadow: 0 28px 80px -44px rgba(35,25,48,.42);
+}
+.chat__hdr { color: #FFFFFF; background: linear-gradient(115deg, #3F286C, #59417D); }
+.chat__hdr h2, .chat__x { color: #FFFFFF; }
+.msg--ai { color: var(--tx); background: #F3EFF7; border-color: rgba(63,40,108,.12); }
+.msg--ai strong { color: var(--brand-purple); }
+.msg--me { color: #FFFFFF; background: var(--brand-purple); }
+.chat__form, .search { color: var(--tx); background: #FFFFFF; border-color: var(--line-2); }
+.chat__form textarea, .search input { color: var(--tx); }
+.cookie__txt p, .chat__fine, .palette__list small { color: var(--tx-2); }
+.palette__list li > *:hover, .palette__list .is-sel { background: #F0ECF5; }
+
+/* Fine performance rules: off-screen media stays lazy; hero product is prioritised in markup. */
+img, video { max-width: 100%; }
+img[loading="lazy"] { content-visibility: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .hero__grid-lines, .stage__orb, .stage__ring--1, .stage__img.is-on, .hud, .fab__chat-ring { animation: none !important; }
 }
