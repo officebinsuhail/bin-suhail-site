@@ -49,16 +49,16 @@
 .port__card:has(.link:focus-visible),
 .auth:has(button:focus-visible),
 .svc:has(a:focus-visible) {
-  border-color: rgba(190, 130, 255, .55);
-  box-shadow: 0 24px 60px -30px rgba(155, 81, 240, .55);
+  border-color: rgba(63, 40, 108, .55);
+  box-shadow: 0 24px 60px -30px rgba(63, 40, 108, .55);
 }
 .bento:has(.bento__go:focus-visible) { outline: 2px solid var(--rose-2); outline-offset: -4px; }
 
 /* ---- perceptual colour accents (oklch / color-mix) ---- */
 @supports (color: color-mix(in oklch, red, blue)) {
   :root {
-    --accent-mix: color-mix(in oklch, #9b51f0 68%, #c9b0ff);
-    --plate-ring: color-mix(in oklch, #1b0b3c 18%, transparent);
+    --accent-mix: color-mix(in oklch, var(--brand-purple) 68%, #D8CFE3);
+    --plate-ring: color-mix(in oklch, #2A1C3B 18%, transparent);
   }
   .port__n { color: var(--accent-mix); }
   .trust__stats li:hover { border-color: color-mix(in oklch, var(--rose) 55%, transparent); }
@@ -68,7 +68,7 @@
 
 /* ---- focus & selection refinement ---- */
 :focus-visible { outline-offset: 4px; }
-::selection { background: color-mix(in srgb, #9b51f0 55%, transparent); }
+::selection { background: color-mix(in srgb, var(--brand-red) 55%, transparent); }
 
 /* ---- motion & contrast preferences ---- */
 @media (prefers-reduced-motion: reduce) {
@@ -91,4 +91,70 @@
 
 /* industries layer */
 a.ind{color:inherit;text-decoration:none}
-a.ind:focus-visible{outline:2px solid var(--maroon,#4a148c);outline-offset:4px}
+a.ind:focus-visible{outline:2px solid var(--maroon,#3F286C);outline-offset:4px}
+
+
+/* ============================================================
+   BIN SUHAIL BRAND SYSTEM — exact corporate purple and red
+   Purple: #3F286C · Red: #EC2329
+   ============================================================ */
+:root {
+  --brand-purple: #3F286C;
+  --brand-red: #EC2329;
+  --brand-purple-rgb: 63, 40, 108;
+  --brand-red-rgb: 236, 35, 41;
+  --bg: #100B18;
+  --bg-2: #171020;
+  --s1: #20162B;
+  --s2: #2A1C3B;
+  --s3: #3F286C;
+  --line: rgba(169, 150, 192, .16);
+  --line-2: rgba(169, 150, 192, .30);
+  --tx: #F7F4FA;
+  --tx-2: #D6CFDE;
+  --tx-3: #AFA3B9;
+  --navy: #2A1C3B;
+  --blue: #3F286C;
+  --ice: #D8CFE3;
+  --mar: #3F286C;
+  --mar-2: #59417D;
+  --rose: #EC2329;
+  --rose-2: #FF6B70;
+  --grad: linear-gradient(100deg, #F7F4FA 0%, #D8CFE3 38%, #B7A5CD 70%, #EC2329 100%);
+  --grad-btn: linear-gradient(135deg, #EC2329 0%, #C91D24 58%, #3F286C 100%);
+  --glow-m: 0 10px 40px -10px rgba(236, 35, 41, .42);
+  --accent-mix: #B7A5CD;
+  --plate-ring: rgba(63, 40, 108, .24);
+}
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body { background-color: var(--bg); color: var(--tx); }
+::selection { background: rgba(236, 35, 41, .30); color: #fff; }
+:focus-visible { outline: 2px solid var(--brand-red); outline-offset: 3px; box-shadow: 0 0 0 3px rgba(236, 35, 41, .18); }
+.skip:focus { top: 1rem; }
+.hdr__in { background: rgba(23, 16, 32, .72); border-color: var(--line); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%); }
+.hdr.is-scrolled .hdr__in { background: rgba(16, 11, 24, .94); border-color: var(--line-2); }
+.btn--maroon { background: linear-gradient(135deg, #EC2329 0%, #C91D24 68%, #3F286C 100%); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 10px 30px -12px rgba(236,35,41,.52); }
+.btn--maroon:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 14px 34px -10px rgba(236,35,41,.55); filter: saturate(1.08) brightness(1.04); }
+.btn--glass:hover, .btn--line:hover, .iconbtn:hover { border-color: var(--brand-red); }
+.chip[aria-pressed="true"] { background: linear-gradient(135deg, #3F286C, #59417D); box-shadow: 0 10px 28px -14px rgba(63,40,108,.8); }
+.pcard__badge { background: var(--brand-purple); border: 1px solid rgba(255,255,255,.16); }
+.pcard__meta, .vcard__brand, .eyebrow, .link, .hud__link, .bento__go { color: var(--rose-2); }
+.brand__legal::before, .brand__legal::after { background: var(--brand-red); }
+.form input:focus-visible, .form select:focus-visible, .form textarea:focus-visible { outline: 2px solid var(--brand-red); outline-offset: 2px; }
+.form input[aria-invalid="true"], .form select[aria-invalid="true"], .form textarea[aria-invalid="true"] { border-color: var(--brand-red) !important; }
+.chat__hdr { border-bottom-color: rgba(169,150,192,.20); }
+.chat__form:focus-within { border-color: var(--brand-red); box-shadow: 0 0 0 3px rgba(236,35,41,.14); }
+.fab__chat { background: linear-gradient(135deg, #EC2329, #3F286C); box-shadow: 0 12px 34px -12px rgba(236,35,41,.55); }
+.fab__top:hover { border-color: var(--brand-red); color: var(--brand-red); }
+a:focus-visible, button:focus-visible { border-radius: 4px; }
+img, video { max-width: 100%; }
+@media (max-width: 640px) {
+  .fab { right: .75rem; bottom: .75rem; }
+  .chat { right: .75rem; bottom: 4.6rem; width: calc(100vw - 1.5rem); max-height: calc(100svh - 5.5rem); border-radius: 20px; }
+  .hdr__in { border-radius: 16px; }
+  .sec__title, .phero__title, .hero__title { text-wrap: balance; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
