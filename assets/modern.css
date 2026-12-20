@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
+500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
 /* ============================================================
    modern.css — progressive-enhancement layer
    Everything here is additive and feature-detected: browsers that
@@ -613,7 +613,7 @@ canvas[data-shader] { opacity: .16; }
    ============================================================ */
 :root {
   color-scheme: light;
-  --bg: #F4F1F7;
+  --bg: #F1EDF5;
   --bg-2: #FBFAFC;
   --s1: #FFFFFF;
   --s2: #F1EDF5;
@@ -625,13 +625,13 @@ canvas[data-shader] { opacity: .16; }
   --tx-3: #786E83;
   --f-d: "Manrope", "Segoe UI", system-ui, sans-serif;
   --f-b: "Inter", "Segoe UI", system-ui, sans-serif;
-  --t-xs: clamp(.78rem, .75rem + .08vw, .83rem);
-  --t-sm: clamp(.9rem, .86rem + .14vw, .96rem);
-  --t-base: clamp(1.015rem, .98rem + .16vw, 1.08rem);
-  --t-lg: clamp(1.18rem, 1.08rem + .38vw, 1.36rem);
-  --t-xl: clamp(1.55rem, 1.28rem + 1.05vw, 2.2rem);
-  --t-2xl: clamp(2.15rem, 1.55rem + 2.35vw, 3.65rem);
-  --t-hero: clamp(2.85rem, 1.65rem + 4.05vw, 5.25rem);
+  --t-xs: clamp(.73rem, .71rem + .06vw, .78rem);
+  --t-sm: clamp(.84rem, .82rem + .08vw, .9rem);
+  --t-base: clamp(.95rem, .92rem + .1vw, 1rem);
+  --t-lg: clamp(1.04rem, 1.01rem + .16vw, 1.12rem);
+  --t-xl: clamp(1.3rem, 1.18rem + .55vw, 1.68rem);
+  --t-2xl: clamp(1.68rem, 1.38rem + 1.1vw, 2.25rem);
+  --t-hero: clamp(2.15rem, 1.55rem + 2.5vw, 3.7rem);
 }
 html { color-scheme: light; background: var(--bg); }
 body {
@@ -675,75 +675,88 @@ p, li { text-wrap: pretty; }
 button, input, select, textarea { font-family: var(--f-b); }
 .btn { font-weight: 650; letter-spacing: -.01em; }
 
-/* The header uses the extracted original BIN SUHAIL lettering, not a substitute font. */
+/* Brand lockup: real image elements, no CSS-background text rendering. */
 .brand {
   display: flex;
   align-items: center;
-  gap: .68rem;
+  gap: .62rem;
   min-width: 0;
 }
 .brand__plate {
-  width: 44px;
-  height: 44px;
-  flex: 0 0 44px;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
   padding: 0;
   overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
+  border-radius: 50%;
   background: #20162B;
-  box-shadow: 0 7px 18px -13px rgba(33,25,43,.42), 0 0 0 1px rgba(63,40,108,.15);
+  border: 1px solid rgba(63,40,108,.18);
+  box-shadow: 0 6px 18px -12px rgba(33,25,43,.34);
 }
-.brand__plate img { width: 44px; height: 44px; object-fit: cover; display: block; }
+.brand__plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 .brand__text {
   display: flex;
+  flex: 0 1 auto;
   flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
-  gap: .14rem;
+  gap: .2rem;
   min-width: 0;
 }
-.brand__name {
+.brand__wordmark {
   display: block;
-  width: 184px;
-  height: 28px;
+  width: 188px;
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: 360 / 55;
+  object-fit: contain;
+  object-position: left center;
   margin: 0;
-  overflow: hidden;
-  background-image: url("./brand/wordmark.webp");
-  background-repeat: no-repeat;
-  background-position: left center;
-  background-size: contain;
-  color: transparent !important;
-  font-size: 0 !important;
-  line-height: 0 !important;
-  letter-spacing: 0 !important;
-  filter: none;
 }
 .brand__legal {
   color: #665B72;
   font-family: var(--f-b);
-  font-size: .56rem;
+  font-size: .54rem;
   font-weight: 650;
-  letter-spacing: .075em;
+  letter-spacing: .055em;
   line-height: 1.15;
   text-transform: uppercase;
   white-space: nowrap;
 }
-.brand__legal::before, .brand__legal::after { background: var(--brand-red); }
-.ftr .brand__name {
-  width: 220px;
-  height: 34px;
+.brand__legal::before, .brand__legal::after {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 2px;
+  margin: 0 .28rem .16em 0;
+  vertical-align: middle;
+  background: var(--brand-red);
+}
+.brand__legal::after { margin: 0 0 .16em .28rem; }
+.ftr .brand__wordmark {
+  width: 214px;
   filter: brightness(0) invert(1);
 }
-.ftr .brand__legal { color: rgba(255,255,255,.80); }
+.ftr .brand__legal { color: rgba(255,255,255,.82); }
 .ftr .brand__plate { background: #20162B; }
 @media (max-width: 560px) {
-  .brand { gap: .52rem; }
-  .brand__plate, .brand__plate img { width: 40px; height: 40px; }
-  .brand__plate { flex-basis: 40px; }
-  .brand__name { width: 145px; height: 23px; }
-  .brand__legal { display: none; }
-  .ftr .brand__name { width: 190px; height: 30px; }
+  .brand { gap: .5rem; }
+  .brand__plate { width: 41px; height: 41px; flex-basis: 41px; }
+  .brand__wordmark { width: 146px; }
+  .brand__legal { font-size: .46rem; letter-spacing: .035em; }
+  .ftr .brand__wordmark { width: 190px; }
+}
+@media (max-width: 360px) {
+  .brand__wordmark { width: 128px; }
+  .brand__legal { font-size: .43rem; letter-spacing: .02em; }
 }
 
 /* A richer pearl backdrop: depth, soft colour fields and restrained structure. */
@@ -831,4 +844,71 @@ img, video { max-width: 100%; }
 img[loading="lazy"] { content-visibility: auto; }
 @media (prefers-reduced-motion: reduce) {
   .hero__grid-lines, .stage__orb, .stage__ring--1, .stage__img.is-on, .hud, .fab__chat-ring { animation: none !important; }
+}
+
+/* ============================================================
+   GLOBAL TYPE & LAYOUT QUALITY PASS
+   Compact, readable hierarchy; no oversized 80px page titles.
+   ============================================================ */
+:root {
+  --f-d: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --f-b: "Inter", "Segoe UI", system-ui, sans-serif;
+  --t-xs: clamp(.73rem, .71rem + .06vw, .78rem);
+  --t-sm: clamp(.84rem, .82rem + .08vw, .9rem);
+  --t-base: clamp(.95rem, .92rem + .1vw, 1rem);
+  --t-lg: clamp(1.04rem, 1.01rem + .16vw, 1.12rem);
+  --t-xl: clamp(1.3rem, 1.18rem + .55vw, 1.68rem);
+  --t-2xl: clamp(1.68rem, 1.38rem + 1.1vw, 2.25rem);
+  --t-hero: clamp(2.15rem, 1.55rem + 2.5vw, 3.7rem);
+}
+html { font-size: 100%; }
+body { font-family: var(--f-b); font-size: var(--t-base); line-height: 1.64; }
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--f-d);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2rem, 1.55rem + 1.8vw, 3.1rem); line-height: 1.1; font-weight: 750; }
+h2 { font-size: clamp(1.55rem, 1.3rem + .85vw, 2.1rem); line-height: 1.16; font-weight: 700; }
+h3 { font-size: clamp(1.08rem, 1.02rem + .28vw, 1.28rem); line-height: 1.24; font-weight: 700; }
+.hero__title {
+  font-size: var(--t-hero) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.035em;
+}
+.phero__title {
+  font-size: clamp(2.05rem, 1.55rem + 2vw, 3.25rem) !important;
+  line-height: 1.1 !important;
+  letter-spacing: -.03em;
+  max-width: 18ch;
+}
+.sec__title {
+  font-size: var(--t-2xl) !important;
+  line-height: 1.16 !important;
+  letter-spacing: -.025em;
+}
+.sec__title--sm { font-size: var(--t-xl) !important; }
+.ftr__title {
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2.05rem) !important;
+  line-height: 1.18 !important;
+}
+.bento__name, .pcard__title, .port__title {
+  font-size: clamp(1.05rem, 1rem + .22vw, 1.23rem);
+  line-height: 1.24;
+}
+.hero__lede, .phero__lede { font-size: var(--t-lg); line-height: 1.62; }
+.brands li { font-size: clamp(1rem, .92rem + .32vw, 1.22rem); }
+.nav a { font-size: .86rem; }
+@media (max-width: 920px) {
+  .nav a { font-size: 1.4rem; }
+}
+@media (max-width: 640px) {
+  .hero__title { font-size: clamp(2rem, 7.7vw, 2.6rem) !important; line-height: 1.1 !important; }
+  .phero__title { font-size: clamp(1.85rem, 7vw, 2.45rem) !important; line-height: 1.12 !important; }
+  .sec__title { font-size: clamp(1.45rem, 5.4vw, 1.82rem) !important; }
+  .ftr__title { font-size: clamp(1.35rem, 5vw, 1.75rem) !important; }
+  body { line-height: 1.62; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grad { animation: none !important; background-position: 0 0 !important; }
 }
