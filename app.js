@@ -320,15 +320,8 @@
       }, { threshold: 0.3 }).observe(stg);
     }
 
-    /* video durations */
-    $$('[data-dur]').forEach(function (el) {
-      var v = document.createElement('video'); v.preload = 'metadata'; v.muted = true;
-      v.src = './assets/video/' + el.getAttribute('data-dur') + '.mp4';
-      v.addEventListener('loadedmetadata', function () {
-        var s = Math.round(v.duration); if (!isFinite(s)) return;
-        el.textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); v.removeAttribute('src'); v.load();
-      });
-    });
+    /* Video lengths are intentionally not pre-fetched: the film is loaded only
+       after a visitor opens it, keeping the catalogue page light on first visit. */
 
     /* ---------------- filters + search ---------------- */
     var bar = $('[data-filterbar]');
