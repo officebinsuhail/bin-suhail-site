@@ -87,14 +87,13 @@
   }
 
   // 6. Correct the legacy spelling consistently in visible text and structured data.
-  var addressPattern = /Al Sindagha City Centre/g;
   if (document.body) {
     var walker = document.createTreeWalker(document.body, 4);
     var textNode;
     while ((textNode = walker.nextNode())) {
       var normalizedText = textNode.nodeValue
         .replace(/Al Sindagha City Centre/gi, "Al Shindagha City Centre")
-        .replace(/\\bAI assistant\\b/gi, "catalogue assistant");
+        .replace(/\bAI assistant\b/gi, "catalogue assistant");
       if (normalizedText !== textNode.nodeValue) textNode.nodeValue = normalizedText;
     }
   }
