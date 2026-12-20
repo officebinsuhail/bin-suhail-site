@@ -49,16 +49,16 @@
 .port__card:has(.link:focus-visible),
 .auth:has(button:focus-visible),
 .svc:has(a:focus-visible) {
-  border-color: rgba(255, 125, 155, .55);
-  box-shadow: 0 24px 60px -30px rgba(210, 65, 106, .55);
+  border-color: rgba(190, 130, 255, .55);
+  box-shadow: 0 24px 60px -30px rgba(155, 81, 240, .55);
 }
 .bento:has(.bento__go:focus-visible) { outline: 2px solid var(--rose-2); outline-offset: -4px; }
 
 /* ---- perceptual colour accents (oklch / color-mix) ---- */
 @supports (color: color-mix(in oklch, red, blue)) {
   :root {
-    --accent-mix: color-mix(in oklch, #d2416a 68%, #9fb8ff);
-    --plate-ring: color-mix(in oklch, #0b1a3a 18%, transparent);
+    --accent-mix: color-mix(in oklch, #9b51f0 68%, #c9b0ff);
+    --plate-ring: color-mix(in oklch, #1b0b3c 18%, transparent);
   }
   .port__n { color: var(--accent-mix); }
   .trust__stats li:hover { border-color: color-mix(in oklch, var(--rose) 55%, transparent); }
@@ -68,7 +68,7 @@
 
 /* ---- focus & selection refinement ---- */
 :focus-visible { outline-offset: 4px; }
-::selection { background: color-mix(in srgb, #d2416a 55%, transparent); }
+::selection { background: color-mix(in srgb, #9b51f0 55%, transparent); }
 
 /* ---- motion & contrast preferences ---- */
 @media (prefers-reduced-motion: reduce) {
@@ -77,7 +77,7 @@
   ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
 }
 @media (prefers-contrast: more) {
-  :root { --tx-2: #dbe3f4; --tx-3: #b9c3d9; --line: rgba(180, 200, 245, .3); }
+  :root { --tx-2: #dbe3f4; --tx-3: #b9c3d9; --line: rgba(210, 190, 255, .3); }
 }
 
 /* ---- print ---- */
@@ -91,4 +91,4 @@
 
 /* industries layer */
 a.ind{color:inherit;text-decoration:none}
-a.ind:focus-visible{outline:2px solid var(--maroon,#7b1e2b);outline-offset:4px}
+a.ind:focus-visible{outline:2px solid var(--maroon,#4a148c);outline-offset:4px}

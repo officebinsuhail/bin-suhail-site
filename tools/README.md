@@ -42,12 +42,13 @@ Idempotent: an existing BreadcrumbList block is replaced rather than duplicated,
 so it is safe to re-run. Run it after `industries.mjs` — it skips the ten
 generated pages, since those get their breadcrumb from the generator.
 
-## `products.mjs` — the five flagship product pages
+## `products.mjs` — the product pages
 
-Writes one page per flagship model: `ih-110.html`, `xpecto.html`,
-`bps-c2-3.html`, `c300.html`, `bcash-nw102.html`. It also refreshes their five
-entries in `sitemap.xml` (idempotent — an existing entry is replaced, never
-duplicated).
+Writes one page per model in `catalog.js` (26 pages at present, for example
+`ih-110.html`, `xpecto.html`, `bps-c2-3.html`), links each card on `products.html`
+to its page, and refreshes their entries in `sitemap.xml` (idempotent — an
+existing entry is replaced, never duplicated). It stops with an error if a
+catalogue product has no page copy.
 
 The catalogue data comes from `window.BS_CATALOG` in `catalog.js`, which every
 page loads as a shared, cacheable script. Brand, model, category, description and
@@ -65,8 +66,8 @@ valid and describes the machine; Google's product rich result additionally
 wants price or review data, so expect the entity signals rather than a price
 snippet.
 
-Adding a sixth page means adding an entry to `pages` with an `id` that exists
-in the catalogue; the script fails loudly on an unknown id.
+Adding a product to the catalogue means adding an entry to `pages` with the same
+`id`; the script fails loudly on an unknown or missing id.
 
 ## Assets
 

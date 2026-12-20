@@ -1,10 +1,9 @@
-/* Bin Suhail AI — chat widget. Live answers from the AI backend, with a local catalogue fallback. */
+/* Bin Suhail assistant — chat widget. Answers from a keyword index of the
+   published catalogue. A remote backend is used only when one is configured. */
 (function () {
   'use strict';
-  /* Backend location. Same-origin by default so the widget works wherever the
-     site is served: /api/chat is proxied by Netlify to the chat function in
-     production and by the Python server in local development. Override only
-     when the backend lives elsewhere (?api=https://host or BS_CHAT_API). */
+  /* Optional remote backend (?api=https://host or window.BS_CHAT_API). When it
+     is empty the widget never calls the network and answers from the catalogue. */
   var API = (function () {
     try {
       var q = new URLSearchParams(window.location.search).get('api');
@@ -18,7 +17,7 @@
   CATALOG.forEach(function (p) { BYID[p.id] = p; });
   var PHONE = '+971 4 2727 105', EMAIL = 'info@binsuhail.ae';
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var GREETING = 'Hello — I\'m **Bin Suhail AI**. I can recommend money counters, cash sorters, coin machines and printers from our catalogue, explain features, or help you book a quote, demo or service visit. What do you need?';
+  var GREETING = 'Hello — I\'m the **Bin Suhail assistant**. I answer from our published catalogue. I can recommend money counters, cash sorters, coin machines and printers, explain their listed features, or help you book a quote, demo or service visit. What do you need?';
 
   function md(text) {
     var cards = [], actions = false;
@@ -72,8 +71,8 @@
     var store = window.BS_STORE || { get: function () { return null; }, set: function () {} };
     var hist = []; try { hist = JSON.parse(store.get('bs_chat') || '[]'); } catch (e) {}
     var busy = false;
-    /* The static host has no /api/chat; after one 404/405 stop retrying it for the
-       rest of the session and answer straight from the catalogue index. */
+    /* Without a configured backend, or after one 404/405, answer straight from
+       the catalogue index. */
     var apiDead = false;
     var CAT_NOTE = '\n\nFrom our catalogue — our team can confirm model specifics on WhatsApp.';
 
@@ -127,7 +126,7 @@
         clearTimeout(to); t.remove();
         hist.push({ role: 'assistant', content: reply }); bubble('assistant', reply, true); save(); busy = false;
       };
-      if (apiDead) { finish(local(text) + CAT_NOTE); return; }
+      if (!API || apiDead) { finish(local(text) + CAT_NOTE); return; }
       fetch(API + '/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
         body: JSON.stringify({ messages: hist.slice(-10) }), signal: ctrl ? ctrl.signal : undefined })
         .then(function (r) {

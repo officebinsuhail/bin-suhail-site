@@ -24,7 +24,7 @@ const sectors = [
     name: 'Banks & financial institutions',
     h1: 'Cash handling for banks that <span class="grad">cannot afford a miscount.</span>',
     lede: 'Teller lines, back offices and vaults across the UAE run on machines we specified, installed and keep maintained — with authentication evidence your auditors can stand behind.',
-    meta: 'Banknote counters, discriminators and multi-pocket fitness sorters for banks and financial institutions in Dubai and the UAE — specified, installed and serviced since 2005.',
+    meta: 'Banknote counters, discriminators and multi-pocket fitness sorters for banks in Dubai and the UAE — specified, installed and serviced since 2005.',
     short: 'Counters and fitness sorters for teller lines, back offices and vaults — with authentication evidence auditors can stand behind.',
     image: 'treasury-room.jpg',
     imageAlt: 'A treasury counter with a banknote counter ready for the teller line',
@@ -365,7 +365,7 @@ function head({ title, desc, url, jsonld }) {
 <title>${title}</title>
 <meta name="description" content="${desc}">
 <link rel="canonical" href="${url}">
-<meta name="theme-color" content="#050b1a">
+<meta name="theme-color" content="#0a0416">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
 <meta property="og:type" content="website">
@@ -425,7 +425,7 @@ function sectorPage(s, i) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/index.html` },
       { '@type': 'ListItem', position: 2, name: 'Industries', item: `${SITE}/industries.html` },
       { '@type': 'ListItem', position: 3, name: s.name, item: url },
     ],
@@ -452,7 +452,7 @@ function sectorPage(s, i) {
   const faqs = s.faq.map(([q, a]) => `<details class="faq"><summary>${q}<span class="faq__plus" aria-hidden="true"></span></summary><p>${a}</p></details>`).join('');
   const bullets = s.splitBullets.map((b) => `<li>${b}</li>`).join('');
 
-  return `${head({ title: `${nm} | Bin Suhail Office Equipment Trading LLC, Dubai`, desc: esc(s.meta), url, jsonld: [jsonld, faqLd, crumbLd] })}
+  return `${head({ title: `${nm} | Bin Suhail Office Equipment Trading LLC`, desc: esc(s.meta), url, jsonld: [jsonld, faqLd, crumbLd] })}
 ${bodyOpen('industries')}
 <main id="main">
 <section class="phero">
@@ -556,14 +556,14 @@ const hubCrumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/index.html` },
     { '@type': 'ListItem', position: 2, name: 'Industries', item: `${SITE}/industries.html` },
   ],
 };
 
 const hub = `${head({
   title: 'Industry solutions | Bin Suhail Office Equipment Trading LLC, Dubai',
-  desc: 'Cash-handling and document equipment specified for banks, exchange houses, cash centres, hotels, retail, corporate offices, education, real estate and construction in the UAE.',
+  desc: 'Cash-handling and document equipment for banks, exchange houses, cash centres, hotels, retail, corporate offices, education, real estate and construction.',
   url: `${SITE}/industries.html`,
   jsonld: [hubLd, hubCrumbLd],
 })}
