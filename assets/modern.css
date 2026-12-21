@@ -2134,3 +2134,32 @@ a { color: inherit; }
 .ai-blueprint__flow span { color: #F7F4FA; }
 .ai-blueprint__note { color: #BFB2CC; }
 .tl__y { color: #D8CEE3; }
+
+
+/* Header lockup refinement: larger Bin Suhail emblem, slightly smaller wordmark. */
+.hdr .brand__plate {
+  width: 68px;
+  height: 68px;
+  flex: 0 0 68px;
+}
+.hdr .brand__wordmark {
+  width: 194px;
+  max-width: 100%;
+}
+.hdr .palette__list img {
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  mix-blend-mode: multiply;
+  box-shadow: none !important;
+}
+@media (max-width: 560px) {
+  .hdr .brand__plate {
+    width: 54px;
+    height: 54px;
+    flex-basis: 54px;
+  }
+  .hdr .brand__wordmark {
+    width: 154px;
+  }
+}
