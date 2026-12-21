@@ -767,3 +767,13 @@ body::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, var(--
     height: 100%;
   }
 }
+
+
+/* Search palette: remove the visible white tile behind product PNG thumbnails. */
+.palette__list img {
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  mix-blend-mode: multiply;
+  box-shadow: none !important;
+}
