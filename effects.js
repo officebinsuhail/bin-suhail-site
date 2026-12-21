@@ -36,6 +36,7 @@
   ].join('\n');
 
   function shader(canvas) {
+    if (REDUCED || !FINE) { canvas.classList.add('is-fallback'); return; }
     var gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
     if (!gl) { canvas.classList.add('is-fallback'); return; }
     function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
@@ -67,7 +68,6 @@
     function loop(now) { draw(now); raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0; }
     size(); draw(performance.now() + 12000);
     canvas.classList.add('is-ready');
-    if (REDUCED) return;
     window.addEventListener('resize', size);
     if (FINE) window.addEventListener('pointermove', function (e) {
       var r = canvas.getBoundingClientRect();

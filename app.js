@@ -150,9 +150,12 @@
     var setNav = function (open) {
       if (!nav) return;
       nav.classList.toggle('is-open', open); document.body.classList.toggle('nav-open', open);
-      tog.setAttribute('aria-expanded', open ? 'true' : 'false'); tog.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      if (tog) {
+        tog.setAttribute('aria-expanded', open ? 'true' : 'false');
+        tog.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      }
     };
-    if (tog) tog.addEventListener('click', function () { setNav(!nav.classList.contains('is-open')); });
+    if (tog && nav) tog.addEventListener('click', function () { setNav(!nav.classList.contains('is-open')); });
     if (nav) $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { setNav(false); }); });
 
     /* ---------------- cookie banner: asked on every visit ---------------- */

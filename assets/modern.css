@@ -2146,7 +2146,8 @@ a { color: inherit; }
   width: 194px;
   max-width: 100%;
 }
-.hdr .palette__list img {
+/* Keep product PNG thumbnails transparent against the search palette. */
+.palette__list img {
   background: transparent !important;
   padding: 0 !important;
   border-radius: 0 !important;
@@ -2186,4 +2187,27 @@ a { color: inherit; }
   .hdr .brand__plate img {
     object-fit: contain !important;
   }
+}
+
+@media (max-width: 920px) {
+  .hdr .hdr__in,
+  .hdr.is-scrolled .hdr__in {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+.ftr .brand__plate,
+.ftr .brand__text {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.ftr .brand__plate img {
+  border-radius: 0 !important;
+  background: transparent !important;
 }
