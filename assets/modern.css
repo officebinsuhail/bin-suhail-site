@@ -2163,3 +2163,27 @@ a { color: inherit; }
     width: 154px;
   }
 }
+
+
+/* Final logo crop fix: preserve the complete Bin Suhail emblem on every page,
+   including About, and prevent the circular header mask from trimming artwork. */
+.hdr .brand__plate {
+  overflow: visible !important;
+}
+.hdr .brand__plate img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  border-radius: 0 !important;
+}
+.hdr .brand__wordmark {
+  height: auto !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+}
+@media (max-width: 560px) {
+  .hdr .brand__plate img {
+    object-fit: contain !important;
+  }
+}
