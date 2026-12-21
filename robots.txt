@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /tools/
-Sitemap: https://officebinsuhail.github.io/bin-suhail-site/sitemap.xml
+Sitemap: https://uaeofficeequipment.com/sitemap.xml
