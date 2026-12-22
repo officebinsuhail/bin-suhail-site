@@ -135,7 +135,17 @@
     }
     function show(n) {
       i = (n + data.length) % data.length; var d = data[i];
-      imgs.forEach(function (im, k) { im.classList.toggle('is-on', k === i); });
+      var image = imgs[i];
+      function activate() {
+        imgs.forEach(function (im, k) { im.classList.toggle('is-on', k === i); });
+      }
+      if (!image.getAttribute('src')) {
+        image.setAttribute('src', image.getAttribute('data-src'));
+        image.addEventListener('load', function () {
+          if (image === imgs[i]) activate();
+        }, { once: true });
+      }
+      if (image.complete && image.naturalWidth) activate();
       dots.forEach(function (b, k) { if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
       unit.textContent = d.unit; label.textContent = d.label; name.textContent = d.name;
       quick.setAttribute('data-quick', d.id);

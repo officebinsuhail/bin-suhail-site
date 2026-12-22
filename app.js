@@ -263,7 +263,7 @@
       PAGES.forEach(function (g) { if (!q || g[0].toLowerCase().indexOf(q) > -1) items.push({ k: 'g', g: g }); });
       items = items.slice(0, q ? 12 : 9); sel = 0;
       plist.innerHTML = items.length ? items.map(function (it, i) {
-        if (it.k === 'p') return '<li role="option"><button type="button" data-pal-quick="' + it.p.id + '"><img src="./assets/products/' + it.p.id + '.webp" alt=""><span><strong>' + esc(it.p.brand + ' ' + it.p.model) + '</strong><small>' + esc(it.p.catName) + '</small></span>' + IC_ARROW + '</button></li>';
+        if (it.k === 'p') return '<li role="option"><button type="button" data-pal-quick="' + it.p.id + '"><img src="./assets/cut/' + it.p.id + '.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span><strong>' + esc(it.p.brand + ' ' + it.p.model) + '</strong><small>' + esc(it.p.catName) + '</small></span>' + IC_ARROW + '</button></li>';
         return '<li role="option"><a href="./' + it.g[1] + '"><span class="palette__pg">' + IC_ARROW + '</span><span><strong>' + esc(it.g[0]) + '</strong><small>Page</small></span></a></li>';
       }).join('') : '<li class="palette__none">No matches — try another word, or ask our AI assistant.</li>';
       mark();

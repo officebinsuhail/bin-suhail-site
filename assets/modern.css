@@ -2208,12 +2208,12 @@ a { color: inherit; }
   width: 194px;
   max-width: 100%;
 }
-/* Keep product PNG thumbnails transparent against the search palette. */
+/* Use transparent product cutouts without a blend-mode color cast. */
 .palette__list img {
   background: transparent !important;
   padding: 0 !important;
   border-radius: 0 !important;
-  mix-blend-mode: multiply;
+  mix-blend-mode: normal;
   box-shadow: none !important;
 }
 @media (max-width: 560px) {
